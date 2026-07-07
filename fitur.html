@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitur - QuicksCloud</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --glacier-cyan: #00B4D8;
+            --glacier-dark: #0077B6;
+            --glacier-light: #E0FBFC;
+            --text-dark: #2B2D42;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--text-dark);
+        }
+
+        .text-primary {
+            color: var(--glacier-cyan) !important;
+        }
+
+        /* Section hero  */
+        .hero {
+            background: transparent;
+            color: var(--text-dark);
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+
+        /* Judul hero */
+        .hero h1 {
+            margin-bottom: 16px;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp .7s cubic-bezier(.25, .46, .45, .94) both;
+        }
+
+        /* Paragraf hero */
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp .7s cubic-bezier(.25, .46, .45, .94) .15s both;
+        }
+
+        /* Kartu fitur */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 119, 182, .10);
+            border-top: 4px solid var(--glacier-cyan);
+            transition: transform .4s ease, box-shadow .4s ease, opacity .6s cubic-bezier(.25, .46, .45, .94);
+        }
+
+        /* Efek hover */
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(0, 119, 182, .18);
+        }
+
+        /* Kondisi awal kartu sebelum masuk area layar saat discroll */
+        .feature-card.reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        /* Kondisi kartu saat sudah terlihat di layar, efke scroll */
+        .feature-card.reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ikon fitur */
+        .icon {
+            font-size: 55px;
+            color: var(--glacier-cyan);
+        }
+
+        /* Judul kartu fitur */
+        .feature-card h3 {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        /* Paragraf deskripsi kartu fitur */
+        .feature-card .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        /* Daftar poin fitur */
+        .feature-card ul {
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+
+        .feature-card ul li {
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .feature-card ul li::marker {
+            color: var(--glacier-cyan);
+        }
+
+        /* Animasi umum, dipakai untuk elemen yang muncul dari bawah saat halaman dimuat */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Penyesuaian tampilan untuk layar kecil */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 30px 16px 20px;
+            }
+
+            .hero p {
+                font-size: .95rem;
+            }
+
+            .feature-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .icon {
+                font-size: 42px;
+            }
+
+            .feature-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow" id="mainNavbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center fw-bold">
+                <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="50" height="50">
+                <span class="text-white">QuicksCloud</span>
+            </a>
+
+            <!-- Mobile search -->
+            <div class="mobile-search d-lg-none me-2">
+                <form class="d-flex align-items-center" role="search">
+                    <input class="form-control form-control-sm mobile-search-input" type="search"
+                        placeholder="Cari file..." aria-label="Search">
+                    <button class="btn btn-light btn-sm mobile-search-btn" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation -->
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="fitur.html">Feature</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="subscription.html">Subscription</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="produk.html">Product</a></li>
+
+                    <!-- Search -->
+                    <li class="nav-item ms-lg-2 d-none d-lg-flex">
+                        <form class="d-flex" role="search">
+                            <input class="form-control form-control-sm me-2 rounded-pill px-3" type="search"
+                                placeholder="Cari file..." aria-label="Search">
+                            <button
+                                class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 32px; height: 32px;" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- CTA -->
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-light btn-sm fw-semibold px-4 rounded-pill" href="login.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-semibold px-4 rounded-pill text-primary" href="daftar.html">
+                            <i class="bi bi-person-plus me-1"></i>Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- main isi tentang fitur -->
+    <div style="height:76px;">
+        <section class="hero mt-5">
+            <div class="container">
+                <h2 class="fw-bold">Feature <span style="color: var(--glacier-cyan);">QuicksCloud</span></h2>
+                <p class="mt-3">Kenali berbagai fitur unggulan yang membuat penyimpanan cloud menjadi lebih cepat, aman,
+                    dan mudah
+                    digunakan.</p>
+            </div>
+        </section>
+
+        <div class="container py-5">
+
+            <div class="feature-card reveal">
+                <i class="bi bi-rocket-takeoff icon"></i>
+                <h3 class="mt-3">Server Cepat</h3>
+                <p class="text-muted">
+                    QuicksCloud menggunakan server modern dengan performa tinggi sehingga proses upload dan download
+                    berjalan lebih cepat.
+                </p>
+
+                <ul>
+                    <li>Upload super cepat</li>
+                    <li>Download tanpa hambatan</li>
+                    <li>Server SSD NVMe</li>
+                    <li>Latency rendah</li>
+                </ul>
+            </div>
+
+            <div class="feature-card reveal">
+                <i class="bi bi-lightning-charge icon"></i>
+                <h3 class="mt-3">Sinkronisasi Seketika</h3>
+
+                <p class="text-muted">
+                    Semua perubahan file akan langsung diperbarui ke seluruh perangkat yang terhubung.
+                </p>
+
+                <ul>
+                    <li>Realtime Sync</li>
+                    <li>Multi Device</li>
+                    <li>Sinkron otomatis</li>
+                    <li>Tidak perlu upload ulang</li>
+                </ul>
+
+            </div>
+
+            <div class="feature-card reveal">
+
+                <i class="bi bi-speedometer2 icon"></i>
+
+                <h3 class="mt-3">Performa Stabil</h3>
+
+                <p class="text-muted">
+                    Infrastruktur cloud dirancang agar layanan tetap cepat dan stabil sepanjang waktu.
+                </p>
+
+                <ul>
+                    <li>Monitoring 24 Jam</li>
+                    <li>Uptime tinggi</li>
+                    <li>Cloud modern</li>
+                    <li>Performa konsisten</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer bg-primary text-white py-5 mt-auto">
+            <div class="container">
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-4 mb-4 mb-md-0 text-center text-md-start">
+                        <a
+                            class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start fw-bold mb-3">
+                            <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="60"
+                                height="60">
+                            <span class="text-white fs-3">QuicksCloud</span>
+                        </a>
+                        <p class="opacity-75">Simpan kilat, akses tanpa batas. Solusi penyimpanan awan berkecepatan
+                            tinggi untuk Anda dan Tim.</p>
+                    </div>
+
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <h3>Artikel Terkait Cloud</h3>
+                            <div class="post">
+                                <a href="https://dte.telkomuniversity.ac.id/enkripsi-di-cloud-kenapa-ini-penting-dan-bagaimana-cara-kerjanya/"
+                                    target="_blank">
+                                    Mengapa Enkripsi End-to-End Penting untuk Cloud Storage
+                                </a>
+                                <span>Juni 10, 2026</span>
+                            </div>
+                            <div class="post">
+                                <a href="https://csirt.baznas.go.id/artikel/panduan-backup-data-efektif-aman.html"
+                                    target="_blank">
+                                    Panduan Backup Otomatis: Menjaga Data Tetap Aman
+                                </a>
+                                <span>Mei 05, 2026</span>
+                            </div>
+                            <div class="post">
+                                <a href="https://www.linknet.id/article/cloud-storage" target="_blank">Cara Kerja Cloud
+                                    Storage</a>
+                                <span>April 12, 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="footer-col">
+                            <h3>Panduan & Tips</h3>
+                            <div class="post">
+                                <a href="https://www.ibm.com/id-id/think/topics/data-synchronization"
+                                    target="_blank">Sinkronisasi Data</a>
+                                <span>Mei 28, 2026</span>
+                            </div>
+                            <div class="post">
+                                <a href="https://support.google.com/drive/answer/2375012?hl=id&co=GENIE.Platform%3DDesktop"
+                                    target="_blank">
+                                    Mengakses File Offline di QuicksCloud</a>
+                                <span>Mei 18, 2026</span>
+                            </div>
+                            <div class="post">
+                                <a href="subscription.html">Memilih Paket Berlangganan yang Tepat untuk Kebutuhan
+                                    Anda</a>
+                                <span>April 02, 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="footer-col">
+                            <h3>Support</h3>
+                            <ul class="support">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="fitur.html">Feature</a></li>
+                                <li><a href="subscription.html">Subscription</a></li>
+                                <li><a href="produk.html">Product</a></li>
+                            </ul>
+
+                            <h3 class="social-title">Ikuti Kami</h3>
+                            <div class="social">
+                                <a href="#"><i class="bi bi-facebook"></i></a>
+                                <a href="#"><i class="bi bi-twitter"></i></a>
+                                <a href="#"><i class="bi bi-instagram"></i></a>
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-youtube"></i></a>
+                                <a href="#"><i class="bi bi-tiktok"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="newsletter">
+                        <h3>Berlangganan Newsletter</h3>
+                        <p>Dapatkan informasi promosi terbaru dan berbagai acara menarik kami.</p>
+                    </div>
+
+                    <!-- Copyright -->
+                    <div class="copyright text-center">
+                        <p class="mb-0">Hak Cipta © 2026 PT. QuicksCloud Indonesia</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Pindahkan kolom pencarian ke dalam dropdown saat responsive (mobile) -->
+    <script>
+        (function () {
+            function relocateSearch() {
+                const mobileSearch = document.querySelector(".mobile-search");
+                const navCollapse = document.getElementById("navCollapse");
+                if (!mobileSearch || !navCollapse) return;
+
+                const navbarContainer = document.querySelector("#mainNavbar > .container");
+                const toggler = navbarContainer.querySelector(".navbar-toggler");
+                const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
+                const isInsideDropdown = navCollapse.contains(mobileSearch);
+
+                if (isMobile && !isInsideDropdown) {
+                    // panggil elemen pencarian (kelasnya tidak diubah) ke dalam dropdown
+                    navCollapse.insertBefore(mobileSearch, navCollapse.firstChild);
+                } else if (!isMobile && isInsideDropdown) {
+                    // kembalikan ke posisi semula di navbar saat desktop
+                    navbarContainer.insertBefore(mobileSearch, toggler);
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", relocateSearch);
+            window.addEventListener("resize", relocateSearch);
+        })();
+    </script>
+
+
+        <script>
+            // Animasi muncul dan ketika scroll
+            const revealItems = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+
+                    entry.target.classList.toggle('active', entry.isIntersecting);
+                });
+            }, { threshold: 0.15 });
+
+            revealItems.forEach((item) => revealObserver.observe(item));
+        </script>
+</body>
+
+</html>

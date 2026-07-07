@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - QuicksCloud</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --glacier-cyan: #00B4D8;
+            --glacier-dark: #0077B6;
+            --glacier-light: #E0FBFC;
+            --text-dark: #2B2D42;
+            --primary: #00B4D8;
+        }
+
+        body {
+            background: #fff;
+            font-family: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        }
+
+        main {
+            padding-top: 88px;
+        }
+
+        /* Bootstrap Color Overrides (QuicksCloud) */
+        .bg-primary {
+            background-color: var(--glacier-cyan) !important;
+        }
+
+        .text-primary {
+            color: var(--glacier-cyan) !important;
+        }
+
+        .text-info {
+            color: #fff !important;
+        }
+
+        .btn-primary {
+            background-color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active {
+            background-color: var(--glacier-dark);
+            border-color: var(--glacier-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-outline-primary {
+            color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            color: #fff;
+        }
+
+        .btn-outline-light {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* Tab group wrapper (segmented control) */
+        .tab-group {
+            display: inline-flex;
+            background: #f0f1f3;
+            border-radius: 50px;
+            padding: 5px;
+            gap: 2px;
+        }
+
+        /* Tab button */
+        .tab-btn {
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            border: 0;
+            background: transparent;
+            color: #444;
+            transition: background .2s, color .2s, box-shadow .2s;
+            cursor: pointer;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(0, 180, 216, 0.08);
+        }
+
+        .tab-btn.active {
+            background: var(--glacier-cyan);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 180, 216, 0.30);
+        }
+
+        /* Storage card */
+        .storage-card {
+            border-radius: 14px;
+            border: 2px solid var(--glacier-cyan);
+            background: #fff;
+            transition: transform .18s, box-shadow .18s;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .storage-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.10);
+        }
+
+        .storage-card h3 {
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .storage-card .price {
+            color: #495057;
+            margin-bottom: 24px;
+        }
+
+        .plan-wrapper {
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            background: var(--glacier-light);
+        }
+
+        /* Modal confirm button */
+        #confirmPurchaseBtn {
+            background-color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+        }
+
+        #confirmPurchaseBtn:hover {
+            background-color: var(--glacier-dark);
+            border-color: var(--glacier-dark);
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page load: judul, tab, deskripsi */
+        #storage h2 {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        #storage .tab-group {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+        }
+
+        #storage .text-muted {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
+        }
+
+        /* Scroll reveal: grid kartu */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #purchaseModal .modal-dialog {
+            /* Jadikan dialog sebagai flex container */
+            display: flex;
+            align-items: center;      /* center vertikal */
+            justify-content: center;  /* center horizontal */
+
+            /* Tinggi minimum mengikuti tinggi layar asli (bukan 100vh
+               yang bisa berubah-ubah di mobile), dikurangi sedikit
+               margin atas-bawah supaya tidak menempel ke tepi layar */
+            min-height: calc(100dvh - 1rem);
+
+            /* Margin otomatis agar tetap center jika lebar layar besar */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Fallback untuk browser yang belum mendukung satuan dvh */
+        @supports not (min-height: 100dvh) {
+            #purchaseModal .modal-dialog {
+                min-height: calc(100vh - 1rem);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow" id="mainNavbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center fw-bold">
+                <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="50" height="50">
+                <span class="text-white">QuicksCloud</span>
+            </a>
+
+            <!-- Mobile search -->
+            <div class="mobile-search d-lg-none me-2">
+                <form class="d-flex align-items-center" role="search">
+                    <input class="form-control form-control-sm mobile-search-input" type="search"
+                        placeholder="Cari file..." aria-label="Search">
+                    <button class="btn btn-light btn-sm mobile-search-btn" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation -->
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link px-3" href="beranda.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="fitur.html">Feature</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="subscription.html">Subscription</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="produk.html">Product</a></li>
+
+                    <!-- Search -->
+                    <li class="nav-item ms-lg-2 d-none d-lg-flex">
+                        <form class="d-flex" role="search">
+                            <input class="form-control form-control-sm me-2 rounded-pill px-3" type="search"
+                                placeholder="Cari file..." aria-label="Search">
+                            <button
+                                class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 32px; height: 32px;" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- CTA -->
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-light btn-sm fw-semibold px-4 rounded-pill" href="login.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-semibold px-4 rounded-pill text-primary" href="daftar.html">
+                            <i class="bi bi-person-plus me-1"></i>Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- pilihan produk -->
+        <section id="storage" class="py-5">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-2">Pilih paket <span class="text-primary">QuicksCloud</span> yang sesuai untuk
+                    Anda
+                </h2>
+
+                <!-- Tabs -->
+                <div class="d-flex justify-content-center mb-3">
+                    <div class="tab-group">
+                        <button class="tab-btn active" id="storageTab" type="button">Storage space</button>
+                    </div>
+                </div>
+
+                <p class="text-muted mb-5">Paket ini dapat memperluas ruang penyimpanan pribadi Anda dan tidak termasuk
+                    manfaat Premium.</p>
+
+                <!-- Storage plan cards -->
+                <div class="row g-4 justify-content-center plan-wrapper reveal" style="transition-delay: 0.1s;">
+
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">500 GB/year</h3>
+                            <div class="price">Rp140.555</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="" data-price=""
+                                data-duration="">Purchase</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">1 TB/year</h3>
+                            <div class="price">Rp310.601</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="" data-price=""
+                                data-duration="">Purchase</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">2 TB/year</h3>
+                            <div class="price">Rp651.901</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="" data-price=""
+                                data-duration="">Purchase</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">3 TB/year</h3>
+                            <div class="price">Rp932.113</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="" data-price=""
+                                data-duration="">Purchase</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">5 TB/year</h3>
+                            <div class="price">Rp1.553.625</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="" data-price=""
+                                data-duration="">Purchase</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">10 TB/year</h3>
+                            <div class="price">Rp3.010.101</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="" data-price=""
+                                data-duration="">Purchase</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal peringatan login
+         Class "modal-dialog-centered" tetap dipertahankan (fallback bawaan
+         Bootstrap), namun centering utama sekarang dijamin oleh CSS custom
+         "#purchaseModal .modal-dialog" di bagian <style> agar konsisten
+         di semua ukuran layar, termasuk mobile. -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
+            <div class="modal-content border-0 shadow-lg rounded-4 text-center p-4">
+                <div class="modal-body p-0">
+                    <div class="mb-3 d-flex justify-content-center text-warning">
+                        <i class="bi bi-shield-lock-fill text-danger" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h5 class="modal-title">Mohon Login Terlebih Dahulu!</h5>
+                    <p class=" text-muted small mb-4 ">
+                        Anda harus login terlebih dahulu untuk melanjutkan pembelian paket penyimpanan!
+                    </p>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <a href="login.html" class="btn btn-primary rounded-pill fw-bold py-2 shadow-sm">
+                        Login Sekarang!
+                    </a>
+                    <button type="button" class="btn btn-light fw-semibold py-2 text-muted"
+                        data-bs-dismiss="modal">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-primary text-white py-5 mt-auto">
+        <div class="container">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0 text-center text-md-start">
+                    <a
+                        class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start fw-bold mb-3">
+                        <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="60" height="60">
+                        <span class="text-white fs-3">QuicksCloud</span>
+                    </a>
+                    <p class="opacity-75">Simpan kilat, akses tanpa batas. Solusi penyimpanan awan berkecepatan tinggi
+                        untuk Anda dan Tim.</p>
+                </div>
+
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>Artikel Terkait Cloud</h3>
+                        <div class="post">
+                            <a href="https://dte.telkomuniversity.ac.id/enkripsi-di-cloud-kenapa-ini-penting-dan-bagaimana-cara-kerjanya/"
+                                target="_blank">
+                                Mengapa Enkripsi End-to-End Penting untuk Cloud Storage
+                            </a>
+                            <span>Juni 10, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://csirt.baznas.go.id/artikel/panduan-backup-data-efektif-aman.html"
+                                target="_blank">
+                                Panduan Backup Otomatis: Menjaga Data Tetap Aman
+                            </a>
+                            <span>Mei 05, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://www.linknet.id/article/cloud-storage" target="_blank">Cara Kerja Cloud
+                                Storage</a>
+                            <span>April 12, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Panduan & Tips</h3>
+                        <div class="post">
+                            <a href="https://www.ibm.com/id-id/think/topics/data-synchronization"
+                                target="_blank">Sinkronisasi Data</a>
+                            <span>Mei 28, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://support.google.com/drive/answer/2375012?hl=id&co=GENIE.Platform%3DDesktop"
+                                target="_blank">
+                                Mengakses File Offline di QuicksCloud</a>
+                            <span>Mei 18, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="subscription.html">Memilih Paket Berlangganan yang Tepat untuk Kebutuhan Anda</a>
+                            <span>April 02, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Support</h3>
+                        <ul class="support">
+                            <li><a href="beranda.html">Home</a></li>
+                            <li><a href="fitur.html">Feature</a></li>
+                            <li><a href="subscription.html">Subscription</a></li>
+                            <li><a href="produk.html">Product</a></li>
+                        </ul>
+
+                        <h3 class="social-title">Ikuti Kami</h3>
+                        <div class="social">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                            <a href="#"><i class="bi bi-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="newsletter">
+                    <h3>Berlangganan Newsletter</h3>
+                    <p>Dapatkan informasi promosi terbaru dan berbagai acara menarik kami.</p>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright text-center">
+                    <p class="mb-0">Hak Cipta © 2026 PT. QuicksCloud Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Pindahkan kolom pencarian ke dalam dropdown saat responsive (mobile) -->
+    <script>
+        (function () {
+            function relocateSearch() {
+                const mobileSearch = document.querySelector(".mobile-search");
+                const navCollapse = document.getElementById("navCollapse");
+                if (!mobileSearch || !navCollapse) return;
+
+                const navbarContainer = document.querySelector("#mainNavbar > .container");
+                const toggler = navbarContainer.querySelector(".navbar-toggler");
+                const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
+                const isInsideDropdown = navCollapse.contains(mobileSearch);
+
+                if (isMobile && !isInsideDropdown) {
+                    // panggil elemen pencarian (kelasnya tidak diubah) ke dalam dropdown
+                    navCollapse.insertBefore(mobileSearch, navCollapse.firstChild);
+                } else if (!isMobile && isInsideDropdown) {
+                    // kembalikan ke posisi semula di navbar saat desktop
+                    navbarContainer.insertBefore(mobileSearch, toggler);
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", relocateSearch);
+            window.addEventListener("resize", relocateSearch);
+        })();
+    </script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* Scroll Reveal */
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            reveals.forEach(el => observer.observe(el));
+
+            /* logika tombol purchase
+               Posisi tampilan modal (agar selalu center) sudah diatur lewat CSS
+               "#purchaseModal .modal-dialog" di bagian <style>, jadi di sini
+               kita cukup membuat instance-nya saja tanpa opsi tambahan. */
+            const purchaseModal = new bootstrap.Modal(document.getElementById('purchaseModal'));
+
+            document.addEventListener('click', e => {
+                const btn = e.target.closest('.btn-purchase');
+                if (!btn) return;
+
+                e.preventDefault();
+
+                // Cukup buka modal, tidak perlu ambil data plan/price karena user belum login
+                purchaseModal.show();
+            });
+
+        });
+    </script>
+</body>
+
+</html>

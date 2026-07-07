@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Daftar - QuicksCloud</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Variabel warna tema */
+            --glacier-cyan: #00B4D8;
+            --glacier-dark: #0077B6;
+            --glacier-light: #E0FBFC;
+            --text-dark: #2B2D42;
+            --error-red: #dc3545;
+        }
+
+        * {
+            /* Reset box model dan font dasar */
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            /* Latar dan warna teks utama */
+            background: #f4f4f4;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased
+        }
+
+        .bg-primary {
+            background-color: var(--glacier-cyan) !important
+        }
+
+        .text-primary {
+            color: var(--glacier-cyan) !important
+        }
+
+        /* Layout box */
+        .signup-wrapper {
+            /* Tengah vertikal dan horizontal */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px
+        }
+
+        /* Ukuran dan sudut kartu */
+        .card-quick {
+            max-width: 460px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: none
+        }
+
+        /* Jarak antar kartu */
+        .card-quick .card-body {
+            padding: 28px
+        }
+
+        /* logo dan nama */
+        .brand-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 8px
+        }
+
+        /* Ukuran dan logo */
+        .brand-line img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 6px;
+            transform-origin: center
+        }
+
+        /* nama brand */
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #fff
+        }
+
+        /* style form */
+        .form-control {
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            transition: box-shadow .18s ease, transform .12s ease
+        }
+
+        .form-control:focus {
+            /* Fokus input shadow dan border */
+            outline: none;
+            box-shadow: 0 6px 18px rgba(0, 180, 216, 0.12);
+            transform: translateY(-1px);
+            border-color: var(--glacier-dark)
+        }
+
+        .form-label {
+            color: rgba(255, 255, 255, 0.95)
+        }
+
+        .form-text {
+            /* Teks bantu di atas form */
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.92rem
+        }
+
+        /* style input saat invalid */
+        .is-invalid {
+            /* Gaya saat input tidak valid */
+            border: 2px solid var(--error-red) !important;
+            box-shadow: 0 6px 18px rgba(220, 53, 69, 0.08)
+        }
+
+        .invalid-feedback-custom {
+            /* Pesan error tersembunyi default */
+            display: none;
+            color: var(--error-red);
+            font-size: 0.9rem;
+            margin-top: 6px
+        }
+
+        .invalid-feedback-custom.show {
+            /* Tampilkan pesan error */
+            display: block
+        }
+
+        /* tombol utama */
+        .btn-light {
+            border-radius: 12px;
+            font-weight: 600
+        }
+
+        /* animasi masuk */
+        .enter-hidden {
+            /* Awal elemen tersembunyi untuk animasi masuk */
+            opacity: 0;
+            transform: translateY(18px) scale(.995)
+        }
+
+        .enter-show {
+            /* Saat transisi masuk */
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: transform .55s cubic-bezier(.2, .9, .2, 1), opacity .45s ease
+        }
+
+        /* logo pop */
+        @keyframes logo-pop {
+            0% {
+                transform: scale(.8)
+            }
+
+            60% {
+                transform: scale(1.08)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        /* stagger helper (dengan script) */
+        .stagger-1 {
+            transition-delay: 0.08s
+        }
+
+        .stagger-2 {
+            transition-delay: 0.16s
+        }
+
+        .stagger-3 {
+            transition-delay: 0.24s
+        }
+
+        .stagger-4 {
+            transition-delay: 0.32s
+        }
+
+        .card-quick.shadow-anim {
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12)
+        }
+
+        /* responsive */
+        @media (max-width:600px) {
+            .brand-line img {
+                width: 48px;
+                height: 48px;
+                padding: 5px
+            }
+
+            .brand-name {
+                font-size: 1.05rem
+            }
+
+            .card-quick .card-body {
+                padding: 20px
+            }
+
+            .form-control {
+                font-size: 0.95rem;
+                padding: 9px 10px
+            }
+
+            .btn-light {
+                padding: 10px 12px
+            }
+        }
+
+        /* Efek blur dan gelap saat modal aktif */
+        .modal {
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            background-color: rgba(15, 23, 42, 0.4) !important;
+        }
+
+        /* Gaya body modal */
+        .modal-content {
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(0, 82, 255, 0.25);
+            background: #ffffff;
+            overflow: hidden;
+            padding: 24px 20px;
+        }
+
+        /* Lingkaran ikon modal */
+        .modal-icon-badge {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 180, 216, 0.3);
+        }
+
+        /* Label konfirmasi */
+        .badge-confirm {
+            background-color: var(--glacier-light);
+            color: var(--glacier-dark);
+            border: 2px solid #ffffff;
+        }
+
+        /* Label sukses dengan animasi mengambang */
+        .badge-success {
+            background: var(--glacier-cyan);
+            color: #ffffff;
+            border: 3px solid var(--glacier-light);
+            animation: float-slow 3s ease-in-out infinite;
+        }
+
+        /* Wadah ringkasan data pengguna */
+        .summary-frost-box {
+            background: #F8FAFC;
+            border: 1px solid rgba(0, 180, 216, 0.15);
+            border-radius: 18px;
+            padding: 16px 20px;
+            text-align: left;
+        }
+
+        /* Label kecil di ringkasan */
+        .summary-frost-box .label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748B;
+            margin-bottom: 2px;
+        }
+
+        /* Nilai teks di ringkasan */
+        .summary-frost-box .val {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            word-break: break-all;
+        }
+
+        /* Animasi mengambang lambat */
+        @keyframes float-slow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="signup-wrapper">
+        <!-- Kontainer utama untuk halaman pendaftaran -->
+        <div class="card card-quick bg-primary text-white shadow-lg enter-hidden" id="signupCard" aria-live="polite">
+            <!-- Kartu yang menampung form pendaftaran -->
+            <div class="card-body">
+                <!-- Area isi kartu: brand, judul, form -->
+
+                <div class="brand-line">
+                    <!-- Identitas merek: logo dan nama -->
+                    <img src="logo.png" alt="QuicksCloud logo" id="brandLogo">
+                    <div class="brand-name">QuicksCloud</div>
+                </div>
+
+                <h4 class="fw-bold mb-2 text-center enter-hidden" id="title">Buat akun <span class="text-">gratis</span>
+                    QuicksCloud</h4>
+                <!-- Subjudul dengan tautan ke halaman login -->
+                <p class="text-center mb-4 form-text enter-hidden" id="subtitle">Sudah punya akun? <a href="login.html"
+                        class="text-warning fw-semibold">Masuk</a></p>
+
+                <form id="signupForm" novalidate>
+                    <!-- Form pendaftaran; novalidate agar validasi dikendalikan skrip -->
+                    <div class="mb-3 enter-hidden stagger-1" id="wrapName">
+                        <!-- Input nama depan -->
+                        <label for="name" class="form-label fw-semibold">First name</label>
+                        <input type="text" class="form-control" id="name" placeholder="First name"
+                            aria-describedby="nameHelp" required>
+                        <div id="nameHelp" class="invalid-feedback-custom">isi dengan benar!</div>
+                    </div>
+
+                    <div class="mb-3 enter-hidden stagger-2" id="wrapEmail">
+                        <!-- Input email -->
+                        <label for="email" class="form-label fw-semibold">Email address</label>
+                        <input type="email" class="form-control" id="email" placeholder="Email address"
+                            aria-describedby="emailHelp" required>
+                        <div id="emailHelp" class="invalid-feedback-custom">isi dengan benar!</div>
+                    </div>
+
+                    <div class="mb-3 enter-hidden stagger-3" id="wrapPassword">
+                        <!-- Input password -->
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Password"
+                            aria-describedby="passwordHelp" required>
+                        <div id="passwordHelp" class="invalid-feedback-custom">Password minimal 8 karakter</div>
+                    </div>
+
+                    <div class="form-text text-white mb-3 enter-hidden stagger-4" id="wrapTerms">
+                        <!-- Informasi persetujuan syarat layanan -->
+                        Dengan mendaftar, saya menyetujui <a href="#" class="text-warning fw-semibold">Terms of
+                            Service</a>.
+                    </div>
+
+                    <div class="enter-hidden stagger-4">
+                        <!-- Tombol submit pendaftaran -->
+                        <button type="submit" class="btn btn-light w-100 fw-semibold py-2" id="submitBtn">Sign
+                            up</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal konfirmasi data sebelum submit -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+            <div class="modal-content text-center p-4">
+                <div class="modal-body p-0">
+
+                    <!-- Ikon modal konfirmasi -->
+                    <div class="modal-icon-badge badge-confirm">
+                        <i class="bi bi-shield-check text-info"></i>
+                    </div>
+
+                    <h4 class="fw-bold text-info mb-2">Verifikasi Data Anda</h4>
+                    <p class="text-muted mb-4 small">
+                        Satu langkah lagi menuju ruang penyimpanan Anda. Mohon periksa kembali ketepatan data berikut:
+                    </p>
+
+                    <!-- Ringkasan data yang akan dikonfirmasi -->
+                    <div class="summary-frost-box mb-4">
+                        <div class="mb-3">
+                            <div class="label">Nama Pengguna</div>
+                            <div class="val" id="summaryName">-</div>
+                        </div>
+                        <div>
+                            <div class="label">Alamat Email</div>
+                            <div class="val" id="summaryEmail">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol kembali dan konfirmasi -->
+                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                        <button type="button"
+                            class="btn btn-light px-4 py-2 rounded-pill fw-semibold order-2 order-sm-1 text-muted small"
+                            data-bs-dismiss="modal">
+                            Kembali
+                        </button>
+                        <button type="button"
+                            class="btn btn-info px-4 py-2 rounded-pill text-light fw-bold shadow-sm order-1 order-sm-2 small"
+                            id="btnConfirmSubmit">
+                            Konfirmasi
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal sukses pendaftaran -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+            <div class="modal-content text-center p-4">
+                <div class="modal-body p-0">
+
+                    <!-- Ikon modal sukses -->
+                    <div class="modal-icon-badge badge-success">
+                        <i class="bi bi-check2-all text-light"></i>
+                    </div>
+
+                    <h4 class="fw-bold mb-2 text-info">Pendaftaran Berhasil!</h4>
+                    <p class="text-muted mb-4 small" style="line-height: 1.6;">
+                        Selamat datang di <strong>QuicksCloud</strong>. Ruang penyimpanan digital yang aman, cepat, dan
+                        andal telah siap.
+                    </p>
+
+                    <!-- Informasi tambahan tentang aktivasi email -->
+                    <div class="p-3 bg-light rounded-4 mb-4 border text-start d-flex align-items-center gap-3">
+                        <i class="bi bi-info-circle-fill text-primary fs-4"></i>
+                        <span class="small text-muted" style="font-size: 0.8rem;">Tautan aktivasi juga telah kami
+                            kirimkan ke email Anda.</span>
+                    </div>
+
+                    <!-- Tombol menuju halaman login -->
+                    <a href="login.html" class="btn btn-info py-2 rounded-pill text-light fw-bold w-100 shadow small">
+                        Masuk ke QuicksCloud <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Animasi masuk halaman menambahkan kelas enter-show secara berurutan
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('signupCard');
+            const logo = document.getElementById('brandLogo');
+            const title = document.getElementById('title');
+            const subtitle = document.getElementById('subtitle');
+            const parts = [
+                document.getElementById('wrapName'),
+                document.getElementById('wrapEmail'),
+                document.getElementById('wrapPassword'),
+                document.getElementById('wrapTerms'),
+                document.getElementById('submitBtn').parentElement
+            ];
+
+            // delay kecil agar layout siap sebelum animasi
+            setTimeout(() => {
+                // tambahkan kelas untuk menampilkan kartu dan bayangan
+                card.classList.add('card-quick', 'shadow-anim');
+                card.classList.remove('enter-hidden');
+                card.classList.add('enter-show');
+
+                // animasi pop untuk logo
+                logo.style.animation = 'logo-pop .55s cubic-bezier(.2,.9,.2,1)';
+
+                // tampilkan judul dan subjudul setelah sedikit jeda
+                setTimeout(() => {
+                    title.classList.remove('enter-hidden'); title.classList.add('enter-show');
+                    subtitle.classList.remove('enter-hidden'); subtitle.classList.add('enter-show');
+                }, 120);
+
+                // tampilkan bagian form secara staggered
+                parts.forEach((el, idx) => {
+                    if (!el) return;
+                    // pastikan elemen dalam keadaan enter-hidden sebelum ditampilkan
+                    el.classList.remove('enter-hidden');
+                    el.classList.add('enter-hidden'); // tetap tersembunyi lalu ditampilkan dengan delay
+                    const delay = 220 + idx * 110;
+                    setTimeout(() => {
+                        el.classList.add('enter-show');
+                        el.classList.remove('enter-hidden');
+                    }, delay);
+                });
+            }, 80);
+        });
+
+        // Validation logic (sama seperti sebelumnya) dengan pesan invalid
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("signupForm");
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+
+            const nameHelp = document.getElementById("nameHelp");
+            const emailHelp = document.getElementById("emailHelp");
+            const passwordHelp = document.getElementById("passwordHelp");
+
+            // tampilkan pesan error pada input
+            function showError(input, helpEl, message) {
+                input.classList.add("is-invalid");
+                input.setAttribute("aria-invalid", "true");
+                helpEl.textContent = message;
+                helpEl.classList.add("show");
+            }
+            // hapus status error dari input
+            function clearError(input, helpEl) {
+                input.classList.remove("is-invalid");
+                input.removeAttribute("aria-invalid");
+                helpEl.classList.remove("show");
+            }
+            // hapus error saat pengguna mengetik ulang
+            [nameInput, emailInput, passwordInput].forEach(el => {
+                el.addEventListener("input", () => clearError(el, document.getElementById(el.id + "Help")));
+            });
+
+            // validasi sederhana format email
+            function validateEmailField(value) {
+                if (!value || value.trim() === "") return { ok: false, code: "empty" };
+                if (!value.includes("@")) return { ok: false, code: "no-at" };
+                const simplePattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!simplePattern.test(value)) return { ok: false, code: "invalid" };
+                return { ok: true };
+            }
+
+            // tangani submit form pendaftaran
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let valid = true;
+                clearError(nameInput, nameHelp);
+                clearError(emailInput, emailHelp);
+                clearError(passwordInput, passwordHelp);
+
+                // cek nama tidak kosong
+                if (!nameInput.value || nameInput.value.trim() === "") {
+                    showError(nameInput, nameHelp, "isi dengan benar!");
+                    valid = false;
+                }
+
+                // cek email
+                const emailVal = emailInput.value;
+                const emailCheck = validateEmailField(emailVal);
+                if (!emailCheck.ok) {
+                    if (emailCheck.code === "empty") {
+                        showError(emailInput, emailHelp, "isi dengan benar!");
+                    } else if (emailCheck.code === "no-at") {
+                        showError(emailInput, emailHelp, "harus menggunakan @");
+                    } else {
+                        showError(emailInput, emailHelp, "isi dengan benar!");
+                    }
+                    valid = false;
+                }
+
+                // cek password minimal 8 karakter
+                if (!passwordInput.value || passwordInput.value.length < 8) {
+                    showError(passwordInput, passwordHelp, "Password minimal 8 karakter");
+                    valid = false;
+                }
+
+                // jika valid, tampilkan modal konfirmasi
+                if (valid) {
+                    // masukkan nilai ke ringkasan modal
+                    document.getElementById('summaryName').textContent = nameInput.value;
+                    document.getElementById('summaryEmail').textContent = emailInput.value;
+
+                    // tampilkan modal konfirmasi (Bootstrap)
+                    confirmModalInstance = new bootstrap.Modal(document.getElementById('confirmModal'));
+                    confirmModalInstance.show();
+                } else {
+                    // fokus ke elemen pertama yang invalid
+                    const firstInvalid = form.querySelector(".is-invalid");
+                    if (firstInvalid) firstInvalid.focus();
+                }
+            });
+
+            // saat tombol konfirmasi di modal diklik: tutup modal, tampilkan sukses, dan reset form
+            if (btnConfirmSubmit) {
+                btnConfirmSubmit.addEventListener('click', function () {
+                    // tutup modal konfirmasi jika ada
+                    if (confirmModalInstance) {
+                        confirmModalInstance.hide();
+                    }
+
+                    // tampilkan modal sukses
+                    successModalInstance = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModalInstance.show();
+
+                    // bersihkan form
+                    form.reset();
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

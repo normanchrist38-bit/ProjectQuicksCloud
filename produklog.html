@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk Login - MizuBox</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --glacier-cyan: #00B4D8;
+            --glacier-dark: #0077B6;
+            --glacier-light: #E0FBFC;
+            --text-dark: #2B2D42;
+            --primary: #00B4D8;
+        }
+
+        body {
+            background: #fff;
+            font-family: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        }
+
+        main {
+            padding-top: 88px;
+        }
+
+        /* Bootstrap Color Overrides */
+        .bg-primary {
+            background-color: var(--glacier-cyan) !important;
+        }
+
+        .text-primary {
+            color: var(--glacier-cyan) !important;
+        }
+
+        .text-info {
+            color: #fff !important;
+        }
+
+        .btn-primary {
+            background-color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active {
+            background-color: var(--glacier-dark);
+            border-color: var(--glacier-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-outline-primary {
+            color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            color: #fff;
+        }
+
+        .btn-outline-light {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* Tab group */
+        .tab-group {
+            display: inline-flex;
+            background: #f0f1f3;
+            border-radius: 50px;
+            padding: 5px;
+            gap: 2px;
+        }
+
+        .tab-btn {
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            border: 0;
+            background: transparent;
+            color: #444;
+            transition: background .2s, color .2s, box-shadow .2s;
+            cursor: pointer;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(0, 180, 216, 0.08);
+        }
+
+        .tab-btn.active {
+            background: var(--glacier-cyan);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 180, 216, 0.30);
+        }
+
+        /* Storage card */
+        .storage-card {
+            border-radius: 14px;
+            border: 2px solid var(--glacier-cyan);
+            background: #fff;
+            transition: transform .18s, box-shadow .18s;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .storage-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.10);
+        }
+
+        .storage-card h3 {
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .storage-card .price {
+            color: #495057;
+            margin-bottom: 24px;
+        }
+
+        .plan-wrapper {
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            background: var(--glacier-light);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #storage h2 {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        #storage .tab-group {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+        }
+
+        #storage .text-muted {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MODAL KONFIRMASI — Modern Redesign */
+        #purchaseModal .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 77, 115, 0.18);
+        }
+
+        /* Header with gradient */
+        #purchaseModal .modal-header {
+            background: linear-gradient(135deg, var(--glacier-dark) 0%, var(--glacier-cyan) 100%);
+            border: none;
+            padding: 22px 28px;
+            position: relative;
+        }
+
+        #purchaseModal .modal-header .modal-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #purchaseModal .modal-header .modal-title::before {
+            content: '';
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M0 3.5A1.5 1.5 0 0 1 1.5 2h13A1.5 1.5 0 0 1 16 3.5V4H0v-.5zM0 5h16v7a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5zm6.5 6a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 0-1H7a.5.5 0 0 0-.5.5zm-2 0a.5.5 0 0 0 .5.5h.01a.5.5 0 0 0 0-1H5a.5.5 0 0 0-.5.5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 16px;
+            flex-shrink: 0;
+        }
+
+        #purchaseModal .btn-close {
+            filter: invert(1) brightness(2);
+            opacity: 0.85;
+        }
+
+        /* Plan summary chip inside modal body */
+        #purchaseModal .modal-body {
+            padding: 24px 28px 8px;
+        }
+
+        .plan-summary-box {
+            background: linear-gradient(135deg, #e8f9fd 0%, #d0f4f8 100%);
+            border: 1.5px solid rgba(0, 180, 216, 0.3);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .plan-summary-box .plan-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .plan-summary-box .plan-icon i {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .plan-summary-box .plan-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .plan-summary-box .plan-price {
+            font-weight: 600;
+            color: var(--glacier-dark);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        /* Floating label override */
+        #purchaseModal .form-floating label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        #purchaseModal .form-floating .form-control {
+            border-radius: 12px;
+            border: 1.5px solid #dee2e6;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 0.95rem;
+            height: 52px;
+        }
+
+        #purchaseModal .form-floating .form-control:focus {
+            border-color: var(--glacier-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.12);
+        }
+
+        #purchaseModal .form-text {
+            font-size: 0.78rem;
+            color: #8e9aaa;
+            margin-top: 6px;
+            padding-left: 4px;
+        }
+
+        #modalError {
+            border-radius: 10px;
+            font-size: 0.85rem;
+            border: none;
+            background: #fff0f0;
+            color: #c0392b;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #modalError::before {
+            content: '\F33A';
+            font-family: "bootstrap-icons";
+            font-size: 1rem;
+        }
+
+        #purchaseModal .modal-footer {
+            border: none;
+            padding: 12px 28px 24px;
+            gap: 10px;
+        }
+
+        #purchaseModal .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #dee2e6;
+            color: #6c757d;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        #purchaseModal .btn-secondary:hover {
+            background: #f4f5f7;
+            border-color: #c8cdd3;
+        }
+
+        /* Confirm button with ripple */
+        #confirmPurchaseBtn {
+            background: linear-gradient(135deg, var(--glacier-dark) 0%, var(--glacier-cyan) 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 28px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+            flex: 1;
+        }
+
+        #confirmPurchaseBtn:hover {
+            opacity: 0.93;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 119, 182, 0.35);
+        }
+
+        #confirmPurchaseBtn .btn-icon {
+            margin-right: 8px;
+        }
+
+        /* Ripple effect */
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Loading spinner inside button */
+        .btn-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* MODAL SUKSES */
+        #successModal .modal-content {
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0, 77, 115, 0.18);
+            text-align: center;
+        }
+
+        #successModal .modal-body {
+            padding: 40px 32px 32px;
+        }
+
+        /* Animated checkmark */
+        .success-icon-wrap {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .success-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .check-svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .check-path {
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawCheck 0.5s 0.4s ease forwards;
+        }
+
+        @keyframes drawCheck {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Glow pulse ring behind icon */
+        .success-icon-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: rgba(0, 180, 216, 0.15);
+            animation: pulseRing 2s 0.8s ease-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+
+            70% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .success-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .success-subtitle {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        /* Transaction detail card */
+        .txn-card {
+            background: linear-gradient(135deg, #e8f9fd 0%, #d0f4f8 100%);
+            border: 1.5px solid rgba(0, 180, 216, 0.25);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .txn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            padding: 5px 0;
+        }
+
+        .txn-row:not(:last-child) {
+            border-bottom: 1px solid rgba(0, 180, 216, 0.15);
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .txn-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .txn-value {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .txn-value.price {
+            color: var(--glacier-dark);
+        }
+
+        .txn-value.id {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #8e9aaa;
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #e6f9f0;
+            color: #1a9e5e;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #1a9e5e;
+        }
+
+        /* CTA buttons in success */
+        .success-cta-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .success-cta-group .btn-back {
+            flex: 1;
+            background: transparent;
+            border: 1.5px solid rgba(0, 180, 216, 0.4);
+            color: var(--glacier-dark);
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .success-cta-group .btn-back:hover {
+            background: rgba(0, 180, 216, 0.07);
+        }
+
+        .success-cta-group .btn-dashboard {
+            flex: 2;
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .success-cta-group .btn-dashboard:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 119, 182, 0.3);
+            color: #fff;
+        }
+
+        /* Decorative top wave on success modal */
+        .success-modal-header {
+            height: 10px;
+            background: linear-gradient(90deg, var(--glacier-dark), var(--glacier-cyan), var(--glacier-dark));
+            background-size: 200% 100%;
+            animation: shimmer 2.5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-vh-100">
+    <!-- Navbar Setelah Login -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow" id="mainNavbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center fw-bold">
+                <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="50" height="50">
+                <span class="text-white">QuicksCloud</span>
+            </a>
+
+            <!-- Mobile search -->
+            <div class="mobile-search d-lg-none me-2">
+                <form class="d-flex align-items-center" role="search">
+                    <input class="form-control form-control-sm mobile-search-input" type="search"
+                        placeholder="Cari file..." aria-label="Search">
+                    <button class="btn btn-light btn-sm mobile-search-btn" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation -->
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link px-3" href="berandalog.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="fiturlog.html">Feature</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="subscriptionlog.html">Subscription</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="produklog.html">Product</a></li>
+
+                    <!-- Search -->
+                    <li class="nav-item ms-lg-2 d-none d-lg-flex">
+                        <form class="d-flex" role="search">
+                            <input class="form-control form-control-sm me-2 rounded-pill px-3" type="search"
+                                placeholder="Cari file..." aria-label="Search">
+                            <button
+                                class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 32px; height: 32px;" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- Logout -->
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-light btn-sm fw-semibold px-4 rounded-pill" href="index.html">
+                            <i class="bi bi-box-arrow-left me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- pilihan produk -->
+        <section id="storage" class="py-5">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-2">Pilih paket <span class="text-primary">QuicksCloud</span> yang sesuai untuk
+                    Anda</h2>
+
+                <!-- Tabs -->
+                <div class="d-flex justify-content-center mb-3">
+                    <div class="tab-group">
+                        <button class="tab-btn active" id="storageTab" type="button">Storage space</button>
+                    </div>
+                </div>
+
+                <p class="text-muted mb-5">Paket ini dapat memperluas ruang penyimpanan pribadi Anda dan tidak termasuk
+                    manfaat Premium.</p>
+                
+                <!-- Storage plan cards -->
+                <div class="row g-4 justify-content-center plan-wrapper reveal" style="transition-delay:0.1s;">
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">500 GB/year</h3>
+                            <div class="price">Rp140.555</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="Storage 500 GB / year"
+                                data-price="140555" data-duration="1 year">Purchase</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">1 TB/year</h3>
+                            <div class="price">Rp310.601</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="Storage 1 TB / year"
+                                data-price="310601" data-duration="1 year">Purchase</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">2 TB/year</h3>
+                            <div class="price">Rp651.901</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="Storage 2 TB / year"
+                                data-price="651901" data-duration="1 year">Purchase</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">3 TB/year</h3>
+                            <div class="price">Rp932.113</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="Storage 3 TB / year"
+                                data-price="932113" data-duration="1 year">Purchase</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">5 TB/year</h3>
+                            <div class="price">Rp1.553.625</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="Storage 5 TB / year"
+                                data-price="1553625" data-duration="1 year">Purchase</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="storage-card h-100">
+                            <h3 class="mb-3">10 TB/year</h3>
+                            <div class="price">Rp3.010.101</div>
+                            <button class="btn btn-primary px-4 btn-purchase" data-plan="Storage 10 TB / year"
+                                data-price="3010101" data-duration="1 year">Purchase</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL KONFIRMASI -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-cart"></i>Konfirmasi Pembelian</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Plan summary -->
+                    <div class="plan-summary-box">
+                        <div class="plan-icon">
+                            <i class="bi bi-box"></i>
+                        </div>
+                        <div>
+                            <div class="plan-name" id="modalPlanName">—</div>
+                            <div class="plan-price" id="modalPlanPrice">—</div>
+                        </div>
+                    </div>
+
+                    <!-- Email input -->
+                    <div class="form-floating mb-2">
+                        <input id="modalEmail" type="email" class="form-control" placeholder="you@example.com"
+                            autocomplete="email">
+                        <label for="modalEmail"><i class="bi bi-envelope me-1 opacity-50"></i>Email konfirmasi</label>
+                    </div>
+                    <div class="form-text mb-3">
+                        <i class="bi bi-shield-check me-1" style="color:var(--glacier-cyan)"></i>
+                        Invoice akan dikirim ke email ini setelah pembayaran berhasil.
+                    </div>
+
+                    <div id="modalError" class="alert d-none" role="alert"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Batal
+                    </button>
+                    <button id="confirmPurchaseBtn" type="button" class="btn btn-primary">
+                        <i class="bi bi-lock-fill btn-icon"></i>Bayar Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SUKSES -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
+            <div class="modal-content">
+                <!-- Shimmer accent bar -->
+                <div class="success-modal-header"></div>
+                <div class="modal-body">
+                    <!-- Animated checkmark -->
+                    <div class="success-icon-wrap">
+                        <div class="success-ring">
+                            <svg class="check-svg" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path class="check-path" d="M9 19L16 26L29 13" stroke="white" stroke-width="3.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="success-title">Pembayaran Berhasil!</div>
+                    <p class="success-subtitle">Paket storage Anda sudah aktif dan siap digunakan.</p>
+
+                    <!-- Transaction details -->
+                    <div class="txn-card">
+                        <div class="txn-row">
+                            <span class="txn-label">Paket</span>
+                            <span class="txn-value" id="successPlanName">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Total dibayar</span>
+                            <span class="txn-value price" id="successPrice">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Email</span>
+                            <span class="txn-value" id="successEmail" style="font-size:0.82rem">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">ID Transaksi</span>
+                            <span class="txn-value id" id="successTxnId">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Status</span>
+                            <span class="status-badge">Berhasil</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA buttons -->
+                    <div class="success-cta-group">
+                        <a href="produklog.html" class="btn-back">
+                            <i class="bi bi-arrow-left"></i> Kembali
+                        </a>
+                        <a href="berandalog.html" class="btn-dashboard">
+                            <i class="bi bi-grid-1x2-fill"></i> Ke Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-primary text-white py-5 mt-auto">
+        <div class="container">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0 text-center text-md-start">
+                    <a
+                        class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start fw-bold mb-3">
+                        <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="60" height="60">
+                        <span class="text-white fs-3">QuicksCloud</span>
+                    </a>
+                    <p class="opacity-75">Simpan kilat, akses tanpa batas. Solusi penyimpanan awan berkecepatan tinggi untuk Anda dan Tim.</p>
+                </div>
+
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>Artikel Terkait Cloud</h3>
+                        <div class="post">
+                            <a href="https://dte.telkomuniversity.ac.id/enkripsi-di-cloud-kenapa-ini-penting-dan-bagaimana-cara-kerjanya/"
+                                target="_blank">
+                                Mengapa Enkripsi End-to-End Penting untuk Cloud Storage
+                            </a>
+                            <span>Juni 10, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://csirt.baznas.go.id/artikel/panduan-backup-data-efektif-aman.html"
+                                target="_blank">
+                                Panduan Backup Otomatis: Menjaga Data Tetap Aman
+                            </a>
+                            <span>Mei 05, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://www.linknet.id/article/cloud-storage" target="_blank">Cara Kerja Cloud
+                                Storage</a>
+                            <span>April 12, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Panduan & Tips</h3>
+                        <div class="post">
+                            <a href="https://www.ibm.com/id-id/think/topics/data-synchronization"
+                                target="_blank">Sinkronisasi Data</a>
+                            <span>Mei 28, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://support.google.com/drive/answer/2375012?hl=id&co=GENIE.Platform%3DDesktop"
+                                target="_blank">
+                                Mengakses File Offline di QuicksCloud</a>
+                            <span>Mei 18, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="subscriptionlog.html">Memilih Paket Berlangganan yang Tepat untuk Kebutuhan
+                                Anda</a>
+                            <span>April 02, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Support</h3>
+                        <ul class="support">
+                            <li><a href="berandalog.html">Home</a></li>
+                            <li><a href="fiturlog.html">Feature</a></li>
+                            <li><a href="subscriptionlog.html">Subscription</a></li>
+                            <li><a href="produklog.html">Product</a></li>
+                        </ul>
+
+                        <h3 class="social-title">Ikuti Kami</h3>
+                        <div class="social">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                            <a href="#"><i class="bi bi-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="newsletter">
+                    <h3>Berlangganan Newsletter</h3>
+                    <p>Dapatkan informasi promosi terbaru dan berbagai acara menarik kami.</p>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright text-center">
+                    <p class="mb-0">Hak Cipta © 2026 PT. QuicksCloud Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Pindahkan kolom pencarian ke dalam dropdown saat responsive (mobile) -->
+    <script>
+        (function () {
+            function relocateSearch() {
+                const mobileSearch = document.querySelector(".mobile-search");
+                const navCollapse = document.getElementById("navCollapse");
+                if (!mobileSearch || !navCollapse) return;
+
+                const navbarContainer = document.querySelector("#mainNavbar > .container");
+                const toggler = navbarContainer.querySelector(".navbar-toggler");
+                const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
+                const isInsideDropdown = navCollapse.contains(mobileSearch);
+
+                if (isMobile && !isInsideDropdown) {
+                    // panggil elemen pencarian (kelasnya tidak diubah) ke dalam dropdown
+                    navCollapse.insertBefore(mobileSearch, navCollapse.firstChild);
+                } else if (!isMobile && isInsideDropdown) {
+                    // kembalikan ke posisi semula di navbar saat desktop
+                    navbarContainer.insertBefore(mobileSearch, toggler);
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", relocateSearch);
+            window.addEventListener("resize", relocateSearch);
+        })();
+    </script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ── Scroll Reveal ── */
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) e.target.classList.add('active');
+                    else e.target.classList.remove('active');
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            reveals.forEach(el => observer.observe(el));
+
+            /* ── Modal instances ── */
+            const purchaseModalEl = document.getElementById('purchaseModal');
+            const successModalEl = document.getElementById('successModal');
+            const purchaseModal = new bootstrap.Modal(purchaseModalEl);
+            const successModal = new bootstrap.Modal(successModalEl);
+
+            const modalPlanName = document.getElementById('modalPlanName');
+            const modalPlanPrice = document.getElementById('modalPlanPrice');
+            const modalEmail = document.getElementById('modalEmail');
+            const modalError = document.getElementById('modalError');
+            const confirmBtn = document.getElementById('confirmPurchaseBtn');
+
+            /* ── Open purchase modal on card click ── */
+            document.addEventListener('click', e => {
+                const btn = e.target.closest('.btn-purchase');
+                if (!btn) return;
+
+                const plan = btn.dataset.plan || 'Plan';
+                const price = btn.dataset.price || '0';
+                const duration = btn.dataset.duration || '';
+
+                modalPlanName.textContent = plan;
+                modalPlanPrice.textContent = formatCurrency(price) + ' / ' + duration;
+                modalEmail.value = '';
+                hideError();
+
+                confirmBtn.dataset.plan = plan;
+                confirmBtn.dataset.price = price;
+                confirmBtn.dataset.duration = duration;
+
+                purchaseModal.show();
+            });
+
+            /* ── Ripple on confirm button ── */
+            confirmBtn.addEventListener('click', function (e) {
+                // Ripple
+                const rect = this.getBoundingClientRect();
+                const circle = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                circle.classList.add('ripple-circle');
+                circle.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+                this.appendChild(circle);
+                setTimeout(() => circle.remove(), 700);
+
+                // Validate
+                const email = modalEmail.value.trim();
+                if (!validateEmail(email)) {
+                    showError('Masukkan alamat email yang valid.');
+                    return;
+                }
+
+                // Loading state
+                setConfirmLoading(true);
+
+                setTimeout(() => {
+                    setConfirmLoading(false);
+                    purchaseModal.hide();
+
+                    // Isi detail ke modal sukses
+                    document.getElementById('successPlanName').textContent = confirmBtn.dataset.plan;
+                    document.getElementById('successPrice').textContent = formatCurrency(confirmBtn.dataset.price);
+                    document.getElementById('successEmail').textContent = email;
+                    document.getElementById('successTxnId').textContent = generateTxnId();
+
+                    // Small delay so purchase modal finishes closing
+                    setTimeout(() => successModal.show(), 250);
+                }, 1200);
+            });
+
+            /* ── Helpers ── */
+            function setConfirmLoading(on) {
+                confirmBtn.disabled = on;
+                confirmBtn.innerHTML = on
+                    ? '<span class="btn-spinner"></span>Memproses...'
+                    : '<i class="bi bi-lock-fill btn-icon"></i>Bayar Sekarang';
+            }
+
+            function showError(msg) {
+                modalError.textContent = msg;
+                modalError.classList.remove('d-none');
+            }
+            function hideError() {
+                modalError.classList.add('d-none');
+            }
+
+            function formatCurrency(value) {
+                const n = Number(value);
+                if (isNaN(n) || n === 0) return 'Rp0';
+                return 'Rp' + n.toLocaleString('id-ID');
+            }
+
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // Generate ID transaksi unik
+            function generateTxnId() {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let id = 'QC-';
+                for (let i = 0; i < 12; i++) {
+                    if (i === 4 || i === 8) id += '-';
+                    id += chars[Math.floor(Math.random() * chars.length)];
+                }
+                return id;
+            }
+
+            // Re-trigger animasi setiap kali modal sukses dibuka
+            successModalEl.addEventListener('show.bs.modal', () => {
+                const path = successModalEl.querySelector('.check-path');
+                const ring = successModalEl.querySelector('.success-ring');
+                if (path) { path.style.animation = 'none'; void path.offsetWidth; path.style.animation = ''; }
+                if (ring) { ring.style.animation = 'none'; void ring.offsetWidth; ring.style.animation = ''; }
+            });
+        });
+    </script>
+</body>
+
+</html>
