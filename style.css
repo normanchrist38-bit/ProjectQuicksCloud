@@ -71,17 +71,25 @@ body {
     transform: translateY(0);
 }
 
-/* Section 4: NAVBAR & NAVIGATION */
+/* Section 4: NAVBAR & NAVIGATION
+   
+/* Jarak vertikal (atas-bawah) di dalam navbar, membuat navbar
+   tidak terlalu tipis/tebal */
 .navbar {
     padding: 0.6rem 0;
 }
 
+/* Logo di dalam navbar diberi latar putih + padding + sudut
+   melengkung agar logo tetap terlihat jelas di atas background
+   warna apapun */
 .navbar-brand img {
     background: #fff;
     padding: 4px;
     border-radius: 30%;
 }
 
+/* Gaya dasar tiap item menu navbar: warna teks putih,
+   sudut membulat, dan transisi halus saat berubah state (hover) */
 .nav-link {
     color: #fff;
     transition: all 0.3s ease;
@@ -89,16 +97,20 @@ body {
     padding: 6px 10px;
 }
 
+/* Efek saat menu di-hover: teks jadi hitam dan diberi
+   highlight abu-abu transparan sebagai penanda interaktif */
 .nav-link:hover {
     color: #000;
     background-color: rgba(108, 117, 125, 0.12);
 }
 
+/* Menghilangkan border bawaan pada tombol hamburger (toggler) */
 .navbar-toggler {
     border: 0;
 }
 
-/* Search form inside hamburger menu (mobile) */
+/* Form pencarian yang muncul di dalam menu hamburger saat layar
+   kecil (mobile/tablet), dibuat melebar penuh agar mudah diisi */
 @media (max-width: 991.98px) {
     .navbar-nav .nav-item form[role="search"] {
         width: 100%;
@@ -109,12 +121,15 @@ body {
     }
 }
 
-/* ✅ Navbar responsive untuk Tab */
+/* ✅ Navbar responsive untuk Tab (tablet, layar ≤725px):
+   menyesuaikan ukuran logo dan padding menu agar tetap rapi
+   di layar yang lebih sempit */
 @media (max-width: 725px) {
     .navbar {
         padding: 0.6rem 0;
     }
 
+    /* Logo dibuat bulat penuh (50%) dengan ukuran tetap 40x40px */
     .navbar-brand img {
         background: #fff;
         padding: 4px;
@@ -140,7 +155,10 @@ body {
     }
 }
 
-/* ✅ Navbar responsive untuk HP */
+/* ✅ Navbar responsive untuk HP (layar ≤425px):
+   mengubah layout navbar jadi flex agar logo di kiri dan
+   kelompok search+menu+toggler di kanan, plus penyesuaian
+   tampilan kolom pencarian mobile */
 @media (max-width: 425px) {
 .navbar {
          display: flex;
@@ -149,12 +167,16 @@ body {
         padding: 0.5rem 1rem;
     }
 
+    /* Wadah untuk elemen-elemen di sisi kanan navbar
+       (search, nav-link, toggler) agar sejajar dan berjarak rapi */
     .navbar-right {
         display: flex;
         align-items: center;
         gap: 10px; /* jarak antar elemen */
     }
 
+    /* Kotak pencarian versi mobile: input dan tombol
+       ditampilkan sejajar (flex) */
     .mobile-search {
     display: flex;
     gap: 6px;
@@ -167,6 +189,8 @@ body {
         font-size: 0.9rem;
     }
 
+    /* Tombol di dalam menu dibuat selebar penuh agar mudah
+       ditekan di layar sentuh yang kecil */
     .menu .btn {
         width: 100%;
         margin-top: 5px;
@@ -261,24 +285,35 @@ body {
 }
 
 /* Section 6: FOOTER */
+
+/* Wadah utama footer: warna latar (fallback ke warna Bootstrap
+   primary bila variabel --bs-primary tidak tersedia) dan
+   jarak atas-bawah */
 .footer {
     padding: 50px 0 25px;
     background-color: var(--bs-primary, #0d6efd);
     color: #fff;
 }
 
+/* Container umum (dipakai di berbagai section, termasuk
+   footer): membatasi lebar konten agar tetap center dan
+   tidak terlalu lebar di layar besar */
 .container {
     width: 90%;
     max-width: 1200px;
     margin: auto;
 }
 
+/* Layout grid footer: membagi konten jadi 4 kolom sejajar
+   (misal: brand, link cepat, dukungan, newsletter) */
 .footer-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 45px;
 }
 
+/* Judul tiap kolom footer & judul newsletter: diberi garis
+   bawah putih sebagai pemisah visual dari isi kolom */
 .footer-col h3,
 .newsletter h3 {
     align-items: end;
@@ -288,10 +323,13 @@ body {
     padding-bottom: 10px;
 }
 
+/* Jarak antar item postingan/berita di footer */
 .post {
     margin-bottom: 22px;
 }
 
+/* Link judul postingan: tebal, tanpa garis bawah, dengan
+   transisi warna saat hover */
 .post a {
     color: #fff;
     text-decoration: none;
@@ -300,10 +338,12 @@ body {
     transition: color .18s ease;
 }
 
+/* Saat link postingan di-hover, teks berubah jadi hitam */
 .post a:hover {
     color: #000 !important;
 }
 
+/* Teks kecil (misal tanggal) di bawah judul postingan */
 .post span {
     display: block;
     color: #2e2e2e;
@@ -312,7 +352,8 @@ body {
     transition: color .18s ease;
 }
 
-/* Tablet (600px) */
+/* Tablet (600px): footer disusun ulang jadi 2 kolom
+   agar konten tidak terlalu sempit di layar tablet */
 @media (max-width: 600px) {
     .footer-grid {
         grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
@@ -324,7 +365,9 @@ body {
     }
 }
 
-/* HP (100px) */
+/* HP (≤100px, praktis hanya untuk layar sangat sempit):
+   footer disusun jadi 1 kolom penuh dan rata tengah agar
+   tetap mudah dibaca di layar sekecil apapun */
 @media (max-width: 100px) {
     .footer-grid {
         grid-template-columns: 1fr; /* 1 kolom di HP */
@@ -369,12 +412,16 @@ body {
 }
 
 
-/* Ensure date/text inside post also turns black on hover of the post */
+/* Memastikan tanggal/teks kecil di dalam postingan juga
+   ikut berubah hitam saat postingan (parent) di-hover,
+   bukan cuma link judulnya saja */
 .footer .post:hover a,
 .footer .post:hover span {
     color: #000 !important;
 }
 
+/* Daftar link "dukungan/bantuan" di footer: menghilangkan
+   bullet point bawaan list */
 .support {
     list-style: none;
     padding: 0;
@@ -394,12 +441,16 @@ body {
     color: #000 !important;
 }
 
+/* Wadah ikon-ikon sosial media: ditampilkan sejajar
+   horizontal dengan jarak antar ikon */
 .social {
     display: flex;
     gap: 15px;
     margin-top: 20px;
 }
 
+/* Setiap ikon sosial dibentuk bulat (lingkaran) dengan
+   border, dan ikon diposisikan center di dalamnya */
 .social a {
     width: 38px;
     height: 38px;
@@ -413,14 +464,17 @@ body {
     transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
 
-/* Social icons: background and border become black on hover, icon stays white for contrast */
+/* Ikon sosial: latar & border jadi hitam saat hover,
+   sedangkan warna ikon tetap putih agar kontras terbaca */
 .footer .social a:hover {
     background-color: #000 !important;
     border-color: #000 !important;
     color: #fff !important;
 }
 
-/* Hover: column headings and newsletter heading */
+/* Hover: judul kolom footer dan judul newsletter (catatan:
+   perilaku ini kemudian di-override di bawah agar judul
+   tetap putih, lihat komentar "Pastikan judul footer...") */
 .footer .footer-col h3,
 .footer .newsletter h3 {
     transition: color .18s ease;
@@ -431,7 +485,8 @@ body {
     color: #000 !important;
 }
 
-/* Hover: generic footer links */
+/* Hover: link umum apa pun di dalam footer berubah jadi
+   hitam sebagai efek interaktif standar */
 .footer a {
     transition: color .18s ease;
 }
@@ -440,7 +495,8 @@ body {
     color: #000 !important;
 }
 
-/* Hover: buttons inside footer (if any) */
+/* Hover: tombol (button) di dalam footer, jika ada,
+   berubah jadi latar hitam dengan teks putih */
 .footer .btn,
 .footer a.btn {
     transition: background-color .18s ease, color .18s ease, border-color .18s ease;
@@ -453,14 +509,18 @@ body {
     border-color: #000 !important;
 }
 
-/* Make interactive areas show pointer */
+/* Menampilkan cursor pointer pada area yang bisa
+   diklik/interaktif di footer (postingan, item dukungan,
+   ikon sosial), meski elemennya bukan tag <a> atau <button> */
 .footer .post,
 .footer .support li,
 .footer .social a {
     cursor: pointer;
 }
 
-/* Newsletter */
+/* Newsletter: kotak berlangganan email di footer, diberi
+   garis pemisah di atas agar terlihat sebagai section
+   tersendiri dari kolom-kolom footer di atasnya */
 .newsletter {
     margin-top: 45px;
     border-top: 1px solid #ffffff;
@@ -472,7 +532,9 @@ body {
     margin-top: 10px;
 }
 
-/* Copyright */
+/* Copyright: baris teks hak cipta paling bawah footer,
+   diberi garis pemisah di atas dan warna abu-abu terang
+   agar tampak sebagai info sekunder */
 .copyright {
     margin-top: 35px;
     border-top: 1px solid #ffffff;
@@ -482,7 +544,8 @@ body {
     line-height: 1.7;
 }
 
-/* Make copyright text white and links inside it white */
+/* Memastikan teks copyright dan link di dalamnya berwarna
+   putih (override warna abu-abu default dari .copyright) */
 .footer .copyright {
     color: #ffffff !important;
 }
@@ -492,11 +555,16 @@ body {
     text-decoration: none;
 }
 
+/* Link di dalam copyright tetap berubah hitam saat hover,
+   konsisten dengan link footer lainnya */
 .footer .copyright a:hover {
     color: #000000 !important;
 }
 
-/* Pastikan judul footer tidak berubah warna saat hover */
+/* Pastikan judul footer (judul kolom, newsletter, judul
+   sosial) TIDAK berubah warna saat hover — dibuat statis
+   putih agar judul tetap terbaca jelas dan tidak "ikut aktif"
+   seperti link biasa */
 .footer .footer-col h3,
 .footer .newsletter h3,
 .footer .social-title {
@@ -504,7 +572,8 @@ body {
     cursor: default;
 }
 
-/* Override hover rules so headings stay white */
+/* Override tambahan: menegaskan lagi warna putih saat hover
+   supaya rule hover generik di atas tidak menimpanya */
 .footer .footer-col h3:hover,
 .footer .newsletter h3:hover,
 .footer .social-title:hover {
@@ -520,8 +589,14 @@ body {
 }
 
 
-/* Section 7: RESPONSIVE ADJUSTMENTS FOR MOBILE */
-/* General breakpoints for tablets */
+/* ============================================================
+   Section 7: RESPONSIVE ADJUSTMENTS FOR MOBILE
+   Penyesuaian tambahan lintas-komponen (navbar, hero,
+   footer, dll) di berbagai ukuran layar.
+   ============================================================ */
+
+/* General breakpoints for tablets: footer jadi 2 kolom
+   dan hero section sedikit lebih pendek paddingnya */
 @media (max-width: 992px) {
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -533,12 +608,18 @@ body {
 
 }
 
-/* Mobile phones */
+/* Mobile phones (≤600px): kumpulan penyesuaian navbar,
+   hero, feature, accordion, dan footer agar pas di layar HP */
 @media (max-width: 600px) {
+    /* Navbar di HP lebih pendek, jadi jarak atas body
+       (padding-top) ikut dikurangi supaya konten tidak
+       tertutup navbar fixed */
     body {
         padding-top: 70px;
     }
 
+    /* Ukuran logo navbar diperkecil agar proporsional
+       di layar HP */
     .navbar-brand img {
         width: 40px;
         height: 40px;
@@ -548,11 +629,15 @@ body {
         font-size: 1rem;
     }
 
+    /* Menu navbar dibuat lebih ringkas (padding & font
+       lebih kecil) agar muat di layar sempit */
     .nav-link {
         padding: 6px 8px;
         font-size: 0.95rem;
     }
 
+    /* Kotak pencarian navbar dipersempit agar tidak
+       memenuhi seluruh layar */
     .navbar .form-control {
         width: 140px;
     }
@@ -604,6 +689,9 @@ body {
         font-size: 0.98rem;
     }
 
+    /* Footer jadi 1 kolom penuh di HP agar tiap bagian
+       (brand, link, dukungan, newsletter) tersusun vertikal
+       dan mudah dibaca */
     .footer-grid {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -613,6 +701,7 @@ body {
         padding: 30px 0 20px;
     }
 
+    /* Logo/brand di footer diperkecil untuk layar HP */
     .footer-brand img {
         width: 72px;
         height: 72px;
