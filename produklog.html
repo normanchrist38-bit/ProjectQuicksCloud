@@ -994,8 +994,9 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
-            /* ── Scroll Reveal ── */
+           /* Efek Scroll Reveal */
             const reveals = document.querySelectorAll('.reveal');
+            /* memeriksa elemen yang masuk dan keluar viewport */
             const observer = new IntersectionObserver(entries => {
                 entries.forEach(e => {
                     if (e.isIntersecting) e.target.classList.add('active');
@@ -1004,32 +1005,39 @@
             }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
             reveals.forEach(el => observer.observe(el));
 
-            /* ── Modal instances ── */
+            /* inisialisasi Modal */
             const purchaseModalEl = document.getElementById('purchaseModal');
             const successModalEl = document.getElementById('successModal');
+            /* mengubah elemen html menjadi bootstrap */
             const purchaseModal = new bootstrap.Modal(purchaseModalEl);
             const successModal = new bootstrap.Modal(successModalEl);
 
+            /* memanggil elemen ketikan pengguna memilih paket */
             const modalPlanName = document.getElementById('modalPlanName');
             const modalPlanPrice = document.getElementById('modalPlanPrice');
             const modalEmail = document.getElementById('modalEmail');
             const modalError = document.getElementById('modalError');
+            /*  memanggil tombol konfirmasi pembayaran*/
             const confirmBtn = document.getElementById('confirmPurchaseBtn');
 
-            /* ── Open purchase modal on card click ── */
+            /* Buka modal pembelian saat  diklik */
             document.addEventListener('click', e => {
                 const btn = e.target.closest('.btn-purchase');
                 if (!btn) return;
 
+                /* mengambil info data dari html*/
                 const plan = btn.dataset.plan || 'Plan';
                 const price = btn.dataset.price || '0';
                 const duration = btn.dataset.duration || '';
 
+                /* memanggil nama paket*/
                 modalPlanName.textContent = plan;
+                /* menampilkan harga paket dan durasi yang sudah di format*/
                 modalPlanPrice.textContent = formatCurrency(price) + ' / ' + duration;
                 modalEmail.value = '';
                 hideError();
 
+                /* menyimpan data ke dalam tombol konfirmasi */
                 confirmBtn.dataset.plan = plan;
                 confirmBtn.dataset.price = price;
                 confirmBtn.dataset.duration = duration;
@@ -1037,7 +1045,7 @@
                 purchaseModal.show();
             });
 
-            /* ── Ripple on confirm button ── */
+            /* Efek ripple pada tombol konfirmasi */
             confirmBtn.addEventListener('click', function (e) {
                 // Ripple
                 const rect = this.getBoundingClientRect();
@@ -1048,39 +1056,46 @@
                 this.appendChild(circle);
                 setTimeout(() => circle.remove(), 700);
 
-                // Validate
+                // Validasi email
                 const email = modalEmail.value.trim();
+                // mengecek apakah email valid
                 if (!validateEmail(email)) {
                     showError('Masukkan alamat email yang valid.');
                     return;
                 }
 
-                // Loading state
+                // mengubah tombol menjadi Loading
                 setConfirmLoading(true);
 
+               // simulasi proses pembayaran
                 setTimeout(() => {
+                    //mengembalikan tombol menjadi normal
                     setConfirmLoading(false);
                     purchaseModal.hide();
 
-                    // Isi detail ke modal sukses
+                    // Isi data ke modal sukses
                     document.getElementById('successPlanName').textContent = confirmBtn.dataset.plan;
                     document.getElementById('successPrice').textContent = formatCurrency(confirmBtn.dataset.price);
                     document.getElementById('successEmail').textContent = email;
                     document.getElementById('successTxnId').textContent = generateTxnId();
 
-                    // Small delay so purchase modal finishes closing
+                    // delay sebentar hingga modal pembelian selesai 
                     setTimeout(() => successModal.show(), 250);
                 }, 1200);
             });
 
-            /* ── Helpers ── */
+            /* Fungsi-fungsi pembantu */
+            // Fungsi untuk mengubah tampilan tombol konfirmasi
+           // menjadi loading atau kembali ke kondisi normal.
             function setConfirmLoading(on) {
+                // Menonaktifkan tombol ketika proses pembayaran berlangsung
                 confirmBtn.disabled = on;
                 confirmBtn.innerHTML = on
                     ? '<span class="btn-spinner"></span>Memproses...'
                     : '<i class="bi bi-lock-fill btn-icon"></i>Bayar Sekarang';
             }
 
+            // Fungsi untuk menampilkan pesan error
             function showError(msg) {
                 modalError.textContent = msg;
                 modalError.classList.remove('d-none');
@@ -1089,22 +1104,32 @@
                 modalError.classList.add('d-none');
             }
 
+            // Fungsi untuk mengubah angka biasa
+            // menjadi format mata uang Rupiah.
             function formatCurrency(value) {
                 const n = Number(value);
                 if (isNaN(n) || n === 0) return 'Rp0';
                 return 'Rp' + n.toLocaleString('id-ID');
             }
 
+            // Fungsi untuk mengecek apakah email
+            // memiliki format yang benar
             function validateEmail(email) {
                 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
             }
 
             // Generate ID transaksi unik
             function generateTxnId() {
+                // Karakter yang akan digunakan
                 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                // kode awal pada tranklsaksi
                 let id = 'QC-';
+                //untuk melakukan perulangan sebanyak 12 kali
                 for (let i = 0; i < 12; i++) {
+                    //memberi tanda strip setelah karakter ke 4 dan 8
                     if (i === 4 || i === 8) id += '-';
+                    //mengambil karakter secara acak
+                    //untuk ditambahkan ke dalam id
                     id += chars[Math.floor(Math.random() * chars.length)];
                 }
                 return id;
@@ -1114,8 +1139,13 @@
             successModalEl.addEventListener('show.bs.modal', () => {
                 const path = successModalEl.querySelector('.check-path');
                 const ring = successModalEl.querySelector('.success-ring');
-                if (path) { path.style.animation = 'none'; void path.offsetWidth; path.style.animation = ''; }
-                if (ring) { ring.style.animation = 'none'; void ring.offsetWidth; ring.style.animation = ''; }
+                
+                if (path) { path.style.animation = 'none'; 
+                    void path.offsetWidth; 
+                     path.style.animation = ''; }
+                if (ring) { ring.style.animation = 'none'; 
+                     void ring.offsetWidth;
+                     ring.style.animation = ''; }
             });
         });
     </script>

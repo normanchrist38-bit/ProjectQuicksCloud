@@ -142,23 +142,25 @@ body {
 
 /* ✅ Navbar responsive untuk HP */
 @media (max-width: 425px) {
-.navbar {
-         display: flex;
+    .navbar {
+        display: flex;
         align-items: center;
-        justify-content: space-between; /* logo kiri, kanan berisi search + nav-link + toggler */
+        justify-content: space-between;
+        /* logo kiri, kanan berisi search + nav-link + toggler */
         padding: 0.5rem 1rem;
     }
 
     .navbar-right {
         display: flex;
         align-items: center;
-        gap: 10px; /* jarak antar elemen */
+        gap: 10px;
+        /* jarak antar elemen */
     }
 
     .mobile-search {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
     }
 
     .mobile-search input {
@@ -224,6 +226,57 @@ body {
 
 .feature-box:hover .feature-icon {
     transform: scale(1.1) rotate(5deg);
+}
+
+/* Embed Vidio */
+.embed-vid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.embed-vid iframe {
+    border-radius: 12px;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Responsive - Mobile (< 576px) */
+@media (max-width: 575.98px) {
+    .embed-vid {
+        padding: 15px;
+    }
+
+    .embed-vid iframe {
+        max-width: 100%;
+    }
+}
+
+/* Responsive - Tablet (576px - 768px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .embed-vid {
+        padding: 20px;
+    }
+
+    .embed-vid iframe {
+        max-width: 100%;
+    }
+}
+
+/* Responsive - Desktop (768px+) */
+@media (min-width: 768px) {
+    .embed-vid {
+        padding: 20px 0;
+    }
+
+    .embed-vid iframe {
+        max-width: 560px;
+    }
 }
 
 /* Accordion Customization (FAQ) */
@@ -315,7 +368,8 @@ body {
 /* Tablet (600px) */
 @media (max-width: 600px) {
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 kolom di tablet */
         gap: 30px;
     }
 
@@ -327,20 +381,23 @@ body {
 /* HP (100px) */
 @media (max-width: 100px) {
     .footer-grid {
-        grid-template-columns: 1fr; /* 1 kolom di HP */
+        grid-template-columns: 1fr;
+        /* 1 kolom di HP */
         gap: 20px;
     }
 
     .footer {
         padding: 30px 0 20px;
-        text-align: center; /* konten rata tengah agar lebih rapi */
+        text-align: center;
+        /* konten rata tengah agar lebih rapi */
     }
 
     .footer-col h3,
     .newsletter h3 {
         font-size: 16px;
         margin-bottom: 12px;
-        border-bottom: none; /* hilangkan garis bawah agar lebih simpel */
+        border-bottom: none;
+        /* hilangkan garis bawah agar lebih simpel */
     }
 
     .post a {
@@ -348,7 +405,8 @@ body {
     }
 
     .social {
-        justify-content: center; /* ikon sosial rata tengah */
+        justify-content: center;
+        /* ikon sosial rata tengah */
     }
 
     .social a {
