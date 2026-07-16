@@ -1,873 +1,863 @@
- /* Section 1: GLOBAL & VARIABLES (QUICKSCLOUD THEME) */
- :root {
-     --glacier-cyan: #00B4D8;
-     --glacier-dark: #0077B6;
-     --glacier-light: #E0FBFC;
-     --text-dark: #2B2D42;
- }
+/* Section 1: GLOBAL & VARIABLES (QUICKSCLOUD THEME) */
+:root {
+    --glacier-cyan: #00B4D8;
+    --glacier-dark: #0077B6;
+    --glacier-light: #E0FBFC;
+    --text-dark: #2B2D42;
+}
 
- html {
-     scroll-behavior: smooth;
- }
+html {
+    scroll-behavior: smooth;
+}
 
- * {
-     margin: 0;
-     padding: 0;
-     box-sizing: border-box;
-     font-family: Arial, Helvetica, sans-serif;
- }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
- body {
-     background: #f4f4f4;
-     color: var(--text-dark);
-     padding-top: 76px;
-     /* compensate for fixed navbar */
-     overflow-x: hidden;
- }
+body {
+    background: #f4f4f4;
+    color: var(--text-dark);
+    padding-top: 76px;
+    /* compensate for fixed navbar */
+    overflow-x: hidden;
+}
 
- .bg-primary {
-     background-color: var(--glacier-cyan) !important;
- }
+.bg-primary {
+    background-color: var(--glacier-cyan) !important;
+}
 
- .text-primary {
-     color: var(--glacier-cyan) !important;
- }
+.text-primary {
+    color: var(--glacier-cyan) !important;
+}
 
- .btn-primary {
-     background-color: var(--glacier-cyan);
-     border-color: var(--glacier-cyan);
-     color: white;
-     transition: all 0.3s ease;
- }
+.btn-primary {
+    background-color: var(--glacier-cyan);
+    border-color: var(--glacier-cyan);
+    color: white;
+    transition: all 0.3s ease;
+}
 
- .btn-primary:hover {
-     background-color: var(--glacier-dark);
-     border-color: var(--glacier-dark);
-     transform: translateY(-2px);
-     box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
- }
+.btn-primary:hover {
+    background-color: var(--glacier-dark);
+    border-color: var(--glacier-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+}
 
- .btn-outline-primary {
-     color: var(--glacier-cyan);
-     border-color: var(--glacier-cyan);
-     transition: all 0.3s ease;
- }
+.btn-outline-primary {
+    color: var(--glacier-cyan);
+    border-color: var(--glacier-cyan);
+    transition: all 0.3s ease;
+}
 
- .btn-outline-primary:hover {
-     background-color: var(--glacier-cyan);
-     color: white;
-     transform: translateY(-2px);
- }
+.btn-outline-primary:hover {
+    background-color: var(--glacier-cyan);
+    color: white;
+    transform: translateY(-2px);
+}
 
- /* Section 3: ANIMATION CLASSES (SCROLL REVEAL) */
- .reveal {
-     opacity: 0;
-     transform: translateY(40px);
-     transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
- }
+/* Section 3: ANIMATION CLASSES (SCROLL REVEAL) */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
 
- .reveal.active {
-     opacity: 1;
-     transform: translateY(0);
- }
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
 
- /* Section 4: NAVBAR & NAVIGATION
-   
+/* Section 4: NAVBAR & NAVIGATION */
+
 /* Jarak vertikal (atas-bawah) di dalam navbar, membuat navbar
    tidak terlalu tipis/tebal */
- .navbar {
-     padding: 0.6rem 0;
- }
+.navbar {
+    padding: 0.6rem 0;
+}
 
- /* Logo di dalam navbar diberi latar putih + padding + sudut
+/* Logo di dalam navbar diberi latar putih + padding + sudut
    melengkung agar logo tetap terlihat jelas di atas background
    warna apapun */
- .navbar-brand img {
-     background: #fff;
-     padding: 4px;
-     border-radius: 30%;
- }
+.navbar-brand img {
+    background: #fff;
+    padding: 4px;
+    border-radius: 30%;
+}
 
- /* Gaya dasar tiap item menu navbar: warna teks putih,
-   sudut membulat, dan transisi halus saat berubah state (hover) */
- .nav-link {
-     color: #fff;
-     transition: all 0.3s ease;
-     border-radius: 12px;
-     padding: 6px 10px;
- }
+/* Gaya dasar tiap item menu navbar (fallback lama, dipertahankan
+   untuk kompatibilitas jika class navbar-glacier-light tidak dipakai) */
+.nav-link {
+    color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    padding: 6px 10px;
+}
 
- /* Efek saat menu di-hover: teks jadi hitam dan diberi
-   highlight abu-abu transparan sebagai penanda interaktif */
- .nav-link:hover {
-     color: #000;
-     background-color: rgba(108, 117, 125, 0.12);
- }
+.nav-link:hover {
+    color: #000;
+    background-color: rgba(108, 117, 125, 0.12);
+}
 
- /* Menghilangkan border bawaan pada tombol hamburger (toggler) */
- .navbar-toggler {
-     border: 0;
- }
+.navbar-toggler {
+    border: 0;
+}
 
- /* Form pencarian yang muncul di dalam menu hamburger saat layar
+/* ============================================================
+   NAVBAR — VARIASI PUTIH/ABU-ABU + GLACIER-CYAN + HITAM
+   Tambahkan class ini di <nav> menggantikan "bg-primary"
+   ============================================================ */
+
+.navbar-glacier-light {
+    background-color: #FFFFFF !important;
+    border-bottom: 3px solid var(--glacier-cyan);
+}
+
+.navbar-glacier-light .nav-link {
+    color: var(--text-dark);
+}
+
+.navbar-glacier-light .nav-link:hover {
+    color: var(--glacier-cyan);
+    background-color: rgba(0, 180, 216, 0.08);
+}
+
+.navbar-glacier-light .navbar-brand span {
+    color: var(--text-dark) !important;
+}
+
+.navbar-glacier-light .navbar-brand img {
+    background: #fff;
+    padding: 4px;
+    border-radius: 50%;
+    border: 2px solid var(--glacier-cyan);
+}
+
+.navbar-glacier-light .btn-outline-primary {
+    color: var(--glacier-cyan);
+    border-color: var(--glacier-cyan);
+}
+
+.navbar-glacier-light .btn-outline-primary:hover {
+    background-color: var(--glacier-cyan);
+    color: #fff;
+}
+
+.navbar-glacier-light .btn-primary {
+    background-color: var(--glacier-cyan);
+    border-color: var(--glacier-cyan);
+    color: #fff;
+}
+
+.navbar-glacier-light .btn-primary:hover {
+    background-color: var(--glacier-dark);
+    border-color: var(--glacier-dark);
+}
+
+.navbar-glacier-light .btn-light {
+    background-color: #F1F3F5;
+    border: 1px solid #E0E0E0;
+    color: var(--text-dark);
+}
+
+.navbar-glacier-light .btn-light:hover {
+    background-color: var(--glacier-light);
+}
+
+/* Form pencarian yang muncul di dalam menu hamburger saat layar
    kecil (mobile/tablet), dibuat melebar penuh agar mudah diisi */
- @media (max-width: 991.98px) {
-     .navbar-nav .nav-item form[role="search"] {
-         width: 100%;
-     }
-
-     .navbar-nav .nav-item form[role="search"] input {
-         flex: 1;
-     }
- }
-
- /* ✅ Navbar responsive untuk Tab (tablet, layar ≤725px):
-   menyesuaikan ukuran logo dan padding menu agar tetap rapi
-   di layar yang lebih sempit */
- @media (max-width: 725px) {
-     .navbar {
-         padding: 0.6rem 0;
-     }
-
-     /* Logo dibuat bulat penuh (50%) dengan ukuran tetap 40x40px */
-     .navbar-brand img {
-         background: #fff;
-         padding: 4px;
-         border-radius: 50%;
-         width: 40px;
-         height: 40px;
-     }
-
-     .nav-link {
-         color: #fff;
-         transition: all 0.3s ease;
-         border-radius: 12px;
-         padding: 6px 12px;
-     }
-
-     .nav-link:hover {
-         color: #000;
-         background-color: rgba(108, 117, 125, 0.12);
-     }
-
-     .navbar-toggler {
-         border: 0;
-     }
- }
-
- /* ✅ Navbar responsive untuk HP (layar ≤425px):
-   mengubah layout navbar jadi flex agar logo di kiri dan
-   kelompok search+menu+toggler di kanan, plus penyesuaian
-   tampilan kolom pencarian mobile */
- @media (max-width: 425px) {
-     .navbar {
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-         /* logo kiri, kanan berisi search + nav-link + toggler */
-         padding: 0.5rem 1rem;
-     }
-
-     /* Wadah untuk elemen-elemen di sisi kanan navbar
-       (search, nav-link, toggler) agar sejajar dan berjarak rapi */
-     .navbar-right {
-         display: flex;
-         align-items: center;
-         gap: 10px;
-         /* jarak antar elemen */
-     }
-
-     /* Kotak pencarian versi mobile: input dan tombol
-       ditampilkan sejajar (flex) */
-     .mobile-search {
-         display: flex;
-         gap: 6px;
-         margin-bottom: 10px;
-     }
-
-     .mobile-search input {
-         flex: 1;
-         padding: 6px;
-         font-size: 0.9rem;
-     }
-
-     /* Tombol di dalam menu dibuat selebar penuh agar mudah
-       ditekan di layar sentuh yang kecil */
-     .menu .btn {
-         width: 100%;
-         margin-top: 5px;
-     }
- }
-
- /* Section 5: HERO & FEATURES (BERANDA) */
- /* Hero Section */
- .hero-section {
-     background: linear-gradient(135deg, var(--glacier-light) 0%, #FFFFFF 100%);
-     padding: 120px 0 80px;
-     min-height: 80vh;
-     display: flex;
-     align-items: center;
- }
-
- .hero-title {
-     color: var(--glacier-dark);
-     font-weight: 700;
-     font-size: 3.5rem;
-     line-height: 1.2;
- }
-
- .hero-image {
-     transition: transform 0.5s ease;
- }
-
- .hero-image:hover {
-     transform: scale(1.03);
- }
-
- /* Features Section */
- .feature-box {
-     padding: 40px 30px;
-     border-radius: 16px;
-     background: #fff;
-     box-shadow: 0 10px 30px rgba(0, 180, 216, 0.05);
-     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-     height: 100%;
-     border: 1px solid transparent;
- }
-
- .feature-box:hover {
-     transform: translateY(-15px);
-     box-shadow: 0 15px 35px rgba(0, 180, 216, 0.15);
-     border-color: var(--glacier-light);
- }
-
- .feature-icon {
-     font-size: 3rem;
-     color: var(--glacier-cyan);
-     margin-bottom: 20px;
-     transition: transform 0.3s ease;
- }
-
- .feature-box:hover .feature-icon {
-     transform: scale(1.1) rotate(5deg);
- }
-
- /* Price Table */
- .price-table-wrapper {
-     background: #ffffff;
-     border-radius: 16px;
-     overflow: hidden;
-     border: 1px solid var(--glacier-cyan);
-     box-shadow: 0 10px 30px rgba(0, 119, 182, 0.08);
- }
-
- table.price-table {
-     width: 100%;
-     margin-bottom: 0;
- }
-
- table.price-table thead th {
-     background: var(--glacier-cyan);
-     color: #ffffff;
-     padding: 16px 28px;
-     font-size: 15px;
-     font-weight: 700;
-     border: none;
-     letter-spacing: 0.3px;
-     text-align: center;
- }
-
- table.price-table thead th:first-child {
-     border-right: 1px solid rgba(255, 255, 255, 0.35);
- }
-
- table.price-table tbody tr {
-     border-bottom: 1px solid var(--glacier-light);
-     transition: background 0.25s ease;
- }
-
- table.price-table tbody tr:last-child {
-     border-bottom: none;
- }
-
- table.price-table tbody tr:hover {
-     background: var(--glacier-light);
- }
-
- table.price-table tbody td {
-     padding: 20px 28px;
-     font-size: 15px;
-     color: var(--text-dark);
-     border: none;
-     vertical-align: middle;
-     text-align: center;
- }
-
- table.price-table tbody td.storage {
-     font-weight: 700;
-     font-size: 17px;
-     border-right: 1px solid var(--glacier-light);
- }
-
- table.price-table tbody td.harga {
-     color: var(--glacier-dark);
-     font-weight: 700;
- }
-
- .badge-popular-glacier {
-     display: inline-block;
-     margin-left: 10px;
-     background: var(--glacier-light);
-     color: var(--glacier-dark);
-     font-size: 11px;
-     font-weight: 700;
-     padding: 4px 10px;
-     border-radius: 20px;
-     vertical-align: middle;
- }
-
- .btn-glacier-product {
-     background: var(--glacier-cyan);
-     color: #ffffff;
-     transition: background 0.25s ease, transform 0.15s ease;
- }
-
- .btn-glacier-product:hover {
-     background: var(--glacier-dark);
-     color: #ffffff;
- }
-
- .btn-glacier-product:active {
-     background: var(--glacier-dark);
-     transform: scale(0.97);
- }
-
- /* Embed Vidio */
- .embed-vid {
-     display: flex;
-     justify-content: center;
-     align-items: center;
-     padding: 20px;
-     overflow: hidden;
-     width: 100%;
- }
-
- .embed-vid iframe {
-     border-radius: 12px;
-     width: 100%;
-     max-width: 560px;
-     height: auto;
-     aspect-ratio: 16 / 9;
- }
-
- /* Responsive - Mobile (< 576px) */
- @media (max-width: 575.98px) {
-     .embed-vid {
-         padding: 15px;
-     }
-
-     .embed-vid iframe {
-         max-width: 100%;
-     }
- }
-
- /* Responsive - Tablet (576px - 768px) */
- @media (min-width: 576px) and (max-width: 767.98px) {
-     .embed-vid {
-         padding: 20px;
-     }
-
-     .embed-vid iframe {
-         max-width: 100%;
-     }
- }
-
- /* Responsive - Desktop (768px+) */
- @media (min-width: 768px) {
-     .embed-vid {
-         padding: 20px 0;
-     }
-
-     .embed-vid iframe {
-         max-width: 560px;
-     }
- }
-
- /* Accordion Customization (FAQ) */
- .accordion-item {
-     border: 1px solid rgba(0, 180, 216, 0.2);
-     border-radius: 12px !important;
-     margin-bottom: 15px;
-     overflow: hidden;
-     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
- }
-
- .accordion-button {
-     font-weight: 600;
-     color: var(--text-dark);
-     padding: 20px;
- }
-
- .accordion-button:not(.collapsed) {
-     background-color: var(--glacier-light);
-     color: var(--glacier-dark);
-     box-shadow: none;
- }
-
- .accordion-button:focus {
-     box-shadow: none;
- }
-
- /* CTA Section */
- .cta-section {
-     background-color: var(--glacier-dark);
-     color: white;
-     padding: 80px 0;
-     position: relative;
-     overflow: hidden;
- }
-
- /* Section 6: FOOTER */
-
- /* Wadah utama footer: warna latar (fallback ke warna Bootstrap
-   primary bila variabel --bs-primary tidak tersedia) dan
-   jarak atas-bawah */
- .footer {
-     padding: 50px 0 25px;
-     background-color: var(--bs-primary, #0d6efd);
-     color: #fff;
- }
-
- /* Container umum (dipakai di berbagai section, termasuk
-   footer): membatasi lebar konten agar tetap center dan
-   tidak terlalu lebar di layar besar */
- .container {
-     width: 90%;
-     max-width: 1200px;
-     margin: auto;
- }
-
- /* Layout grid footer: membagi konten jadi 4 kolom sejajar
-   (misal: brand, link cepat, dukungan, newsletter) */
- .footer-grid {
-     display: grid;
-     grid-template-columns: repeat(4, 1fr);
-     gap: 45px;
-     justify-items: center;
-     text-align: center;
- }
-
- /* Judul tiap kolom footer & judul newsletter: diberi garis
-   bawah putih sebagai pemisah visual dari isi kolom */
- .footer-col h3,
- .newsletter h3 {
-     align-items: end;
-     margin-bottom: 18px;
-     font-size: 18px;
-     border-bottom: 1px solid #ffffff;
-     padding-bottom: 10px;
- }
-
- /* Jarak antar item postingan/berita di footer */
- .post {
-     margin-bottom: 22px;
- }
-
- /* Link judul postingan: tebal, tanpa garis bawah, dengan
-   transisi warna saat hover */
- .post a {
-     color: #fff;
-     text-decoration: none;
-     font-weight: 600;
-     line-height: 1.5;
-     transition: color .18s ease;
- }
-
- /* Saat link postingan di-hover, teks berubah jadi hitam */
- .post a:hover {
-     color: #000 !important;
- }
-
- /* Teks kecil (misal tanggal) di bawah judul postingan */
- .post span {
-     display: block;
-     color: #2e2e2e;
-     font-size: 13px;
-     margin-top: 8px;
-     transition: color .18s ease;
- }
-
- /* Tablet (600px): footer disusun ulang jadi 2 kolom
-   agar konten tidak terlalu sempit di layar tablet */
- @media (max-width: 600px) {
-     .footer-grid {
-         grid-template-columns: repeat(2, 1fr);
-         /* 2 kolom di tablet */
-         gap: 30px;
-     }
-
-     .footer {
-         padding: 40px 0 25px;
-     }
- }
-
- /* HP (≤100px, praktis hanya untuk layar sangat sempit): */
- @media (max-width: 100px) {
-     .footer-grid {
-         grid-template-columns: 1fr;
-         /* 1 kolom di HP */
-         gap: 20px;
-     }
-
-     .footer {
-         padding: 30px 0 20px;
-         text-align: center;
-         /* konten rata tengah agar lebih rapi */
-     }
-
-     .footer-col h3,
-     .newsletter h3 {
-         font-size: 16px;
-         margin-bottom: 12px;
-         border-bottom: none;
-         /* hilangkan garis bawah agar lebih simpel */
-     }
-
-     .post a {
-         font-size: 0.95rem;
-     }
-
-     .social {
-         justify-content: center;
-         /* ikon sosial rata tengah */
-     }
-
-     .social a {
-         width: 34px;
-         height: 34px;
-     }
-
-     .newsletter {
-         margin-top: 25px;
-         padding-top: 15px;
-     }
-
-     .copyright {
-         margin-top: 15px;
-         padding-top: 10px;
-         font-size: 12px;
-     }
- }
-
-
- /* Memastikan tanggal/teks kecil di dalam postingan */
- .footer .post:hover a,
- .footer .post:hover span {
-     color: #000 !important;
- }
-
- /* Daftar link "dukungan/bantuan" di footer */
- .support {
-     list-style: none;
-     padding: 0;
- }
-
- .support li {
-     margin-bottom: 10px;
- }
-
- .support a {
-     color: #fff;
-     text-decoration: none;
-     transition: color .18s ease;
- }
-
- .support a:hover {
-     color: #000 !important;
- }
-
- /* Wadah ikon-ikon sosial media */
- .social {
-     display: flex;
-     gap: 15px;
-     margin-top: 20px;
- }
-
- /* Setiap ikon sosial dibentuk bulat (lingkaran) dengan border */
- .social a {
-     width: 38px;
-     height: 38px;
-     border: 1px solid #ffffff;
-     border-radius: 50%;
-     display: flex;
-     justify-content: center;
-     align-items: center;
-     color: #fff;
-     text-decoration: none;
-     transition: background-color .18s ease, border-color .18s ease, color .18s ease;
- }
-
- /* Ikon sosial: latar & border jadi hitam saat hover */
- .footer .social a:hover {
-     background-color: #000 !important;
-     border-color: #000 !important;
-     color: #fff !important;
- }
-
- /* Hover: judul kolom footer dan judul newsletter */
- .footer .footer-col h3,
- .footer .newsletter h3 {
-     transition: color .18s ease;
- }
-
- .footer .footer-col h3:hover,
- .footer .newsletter h3:hover {
-     color: #000 !important;
- }
-
- /* Hover: link umum apa pun di dalam footer berubah jadi
-   hitam sebagai efek interaktif standar */
- .footer a {
-     transition: color .18s ease;
- }
-
- .footer a:hover {
-     color: #000 !important;
- }
-
- /* Hover: tombol (button) di dalam footer, jika ada,
-   berubah jadi latar hitam dengan teks putih */
- .footer .btn,
- .footer a.btn {
-     transition: background-color .18s ease, color .18s ease, border-color .18s ease;
- }
-
- .footer .btn:hover,
- .footer a.btn:hover {
-     background-color: #000 !important;
-     color: #fff !important;
-     border-color: #000 !important;
- }
-
- /* Menampilkan cursor pointer pada area yang bisa diklik di footer */
- .footer .post,
- .footer .support li,
- .footer .social a {
-     cursor: pointer;
- }
-
- /* Copyright: diberi garis pemisah */
- .copyright {
-     margin-top: 35px;
-     border-top: 1px solid #ffffff;
-     padding-top: 20px;
-     color: #bdbdbd;
-     font-size: 14px;
-     line-height: 1.7;
- }
-
- /* Memastikan teks copyright dan link di dalamnya berwarna putih */
- .footer .copyright {
-     color: #ffffff !important;
- }
-
- .footer .copyright a {
-     color: #ffffff !important;
-     text-decoration: none;
- }
-
- /* Link di dalam copyright tetap berubah hitam saat hover */
- .footer .copyright a:hover {
-     color: #000000 !important;
- }
-
- /* Pastikan judul footer (judul kolom, newsletter, judul
-   sosial) TIDAK berubah warna */
- .footer .footer-col h3,
- .footer .newsletter h3,
- .footer .social-title {
-     color: #ffffff !important;
-     cursor: default;
- }
-
- /* Override tambahan: menegaskan lagi warna putih saat hover
-   supaya rule hover generik di atas tidak menimpanya */
- .footer .footer-col h3:hover,
- .footer .newsletter h3:hover,
- .footer .social-title:hover {
-     color: #ffffff !important;
- }
-
- .footer .footer-col h3 a,
- .footer .newsletter h3 a,
- .footer .social-title a {
-     color: inherit;
-     text-decoration: none;
- }
-
-
- /* Section 7: RESPONSIVE ADJUSTMENTS FOR MOBILE. */
-
- /* footer jadi 2 kolom dan hero section sedikit lebih pendek paddingnya */
- /* Tablet (≤992px) */
- @media (max-width: 992px) {
-     .footer-grid {
-         grid-template-columns: repeat(2, 1fr);
-     }
-
-     .hero-section {
-         padding: 100px 0 60px;
-     }
-
- }
-
- /* Mobile phones (≤600px) */
- @media (max-width: 600px) {
-
-     /* Navbar di HP lebih pendek, jadi jarak atas body ikut dikurangi */
-     body {
-         padding-top: 70px;
-     }
-
-     /* Ukuran logo navbar diperkecil agar proporsional
-       di layar HP */
-     .navbar-brand img {
-         width: 40px;
-         height: 40px;
-     }
-
-     .navbar-brand span {
-         font-size: 1rem;
-     }
-
-     /* Menu navbar dibuat lebih ringkas  agar muat di layar sempit */
-     .nav-link {
-         padding: 6px 8px;
-         font-size: 0.95rem;
-     }
-
-     /* Kotak pencarian navbar dipersempit agar tidak
-       memenuhi seluruh layar */
-     .navbar .form-control {
-         width: 140px;
-     }
-
-     .hero-section {
-         padding: 70px 0 40px;
-         min-height: auto;
-     }
-
-     .hero-title {
-         font-size: 2.2rem;
-         line-height: 1.15;
-     }
-
-     .hero-section .lead {
-         font-size: 0.98rem;
-     }
-
-     .hero-image {
-         max-width: 90%;
-         margin: 0 auto;
-     }
-
-     .d-flex.flex-column.flex-sm-row {
-         flex-direction: column !important;
-         align-items: stretch;
-     }
-
-     .d-flex.flex-column.flex-sm-row .btn {
-         width: 100%;
-         text-align: center;
-     }
-
-     .feature-box {
-         padding: 24px 18px;
-         border-radius: 12px;
-     }
-
-     .feature-icon {
-         font-size: 2.2rem;
-     }
-
-     .feature-box h4 {
-         font-size: 1.05rem;
-     }
-
-     .accordion-button {
-         padding: 14px;
-         font-size: 0.98rem;
-     }
-
-     /* Footer jadi 1 kolom penuh di HP agar tiap bagian tersusun vertikal
-       dan mudah dibaca */
-     .footer-grid {
-         grid-template-columns: 1fr;
-         gap: 24px;
-     }
-
-     .footer {
-         padding: 30px 0 20px;
-     }
-
-     /* Logo/brand di footer diperkecil untuk layar HP */
-     .footer-brand img {
-         width: 72px;
-         height: 72px;
-     }
-
-     .post a {
-         font-size: 0.98rem;
-     }
-
-     .social a {
-         width: 34px;
-         height: 34px;
-     }
-
-     .newsletter {
-         margin-top: 30px;
-         padding-top: 20px;
-     }
-
-     .copyright {
-         margin-top: 20px;
-         padding-top: 12px;
-         font-size: 13px;
-     }
- }
-
- /* Extra small phones */
- @media (max-width: 400px) {
-     .hero-title {
-         font-size: 1.9rem;
-     }
-
-     .navbar .form-control {
-         width: 110px;
-     }
-
-     .feature-icon {
-         font-size: 2rem;
-     }
-
-     .post a {
-         font-size: 0.95rem;
-     }
-
-     .mobile-search-input {
-         width: 110px;
-         font-size: 0.9rem;
-     }
- }
-/* ===================================================== */
-/* Section 8: FOOTER V2 (gaya kolom gelap seperti referensi) */
-/* ===================================================== */
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-item form[role="search"] {
+        width: 100%;
+    }
+
+    .navbar-nav .nav-item form[role="search"] input {
+        flex: 1;
+    }
+}
+
+/* Navbar responsive untuk Tab (tablet, layar ≤725px) */
+@media (max-width: 725px) {
+    .navbar {
+        padding: 0.6rem 0;
+    }
+
+    .navbar-brand img {
+        background: #fff;
+        padding: 4px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-link {
+        color: #fff;
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        padding: 6px 12px;
+    }
+
+    .navbar-glacier-light .nav-link {
+        color: var(--text-dark);
+    }
+
+    .nav-link:hover {
+        color: #000;
+        background-color: rgba(108, 117, 125, 0.12);
+    }
+
+    .navbar-glacier-light .nav-link:hover {
+        color: var(--glacier-cyan);
+        background-color: rgba(0, 180, 216, 0.08);
+    }
+
+    .navbar-toggler {
+        border: 0;
+    }
+}
+
+/* Navbar responsive untuk HP (layar ≤425px) */
+@media (max-width: 425px) {
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+
+    .navbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .mobile-search {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .mobile-search input {
+        flex: 1;
+        padding: 6px;
+        font-size: 0.9rem;
+    }
+
+    .menu .btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+}
+
+/* Section 5: HERO & FEATURES (BERANDA) */
+.hero-section {
+    background: linear-gradient(135deg, var(--glacier-light) 0%, #FFFFFF 100%);
+    padding: 120px 0 80px;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-title {
+    color: var(--glacier-dark);
+    font-weight: 700;
+    font-size: 3.5rem;
+    line-height: 1.2;
+}
+
+.hero-image {
+    transition: transform 0.5s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.03);
+}
+
+.feature-box {
+    padding: 40px 30px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 180, 216, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    border: 1px solid transparent;
+}
+
+.feature-box:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 35px rgba(0, 180, 216, 0.15);
+    border-color: var(--glacier-light);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: var(--glacier-cyan);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-box:hover .feature-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Price Table */
+.price-table-wrapper {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glacier-cyan);
+    box-shadow: 0 10px 30px rgba(0, 119, 182, 0.08);
+}
+
+table.price-table {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+table.price-table thead th {
+    background: var(--glacier-cyan);
+    color: #ffffff;
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+table.price-table thead th:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+table.price-table tbody tr {
+    border-bottom: 1px solid var(--glacier-light);
+    transition: background 0.25s ease;
+}
+
+table.price-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+table.price-table tbody tr:hover {
+    background: var(--glacier-light);
+}
+
+table.price-table tbody td {
+    padding: 20px 28px;
+    font-size: 15px;
+    color: var(--text-dark);
+    border: none;
+    vertical-align: middle;
+    text-align: center;
+}
+
+table.price-table tbody td.storage {
+    font-weight: 700;
+    font-size: 17px;
+    border-right: 1px solid var(--glacier-light);
+}
+
+table.price-table tbody td.harga {
+    color: var(--glacier-dark);
+    font-weight: 700;
+}
+
+.badge-popular-glacier {
+    display: inline-block;
+    margin-left: 10px;
+    background: var(--glacier-light);
+    color: var(--glacier-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    vertical-align: middle;
+}
+
+.btn-glacier-product {
+    background: var(--glacier-cyan);
+    color: #ffffff;
+    transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.btn-glacier-product:hover {
+    background: var(--glacier-dark);
+    color: #ffffff;
+}
+
+.btn-glacier-product:active {
+    background: var(--glacier-dark);
+    transform: scale(0.97);
+}
+
+/* Embed Vidio */
+.embed-vid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.embed-vid iframe {
+    border-radius: 12px;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 575.98px) {
+    .embed-vid {
+        padding: 15px;
+    }
+
+    .embed-vid iframe {
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .embed-vid {
+        padding: 20px;
+    }
+
+    .embed-vid iframe {
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 768px) {
+    .embed-vid {
+        padding: 20px 0;
+    }
+
+    .embed-vid iframe {
+        max-width: 560px;
+    }
+}
+
+/* Accordion Customization (FAQ) */
+.accordion-item {
+    border: 1px solid rgba(0, 180, 216, 0.2);
+    border-radius: 12px !important;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.accordion-button {
+    font-weight: 600;
+    color: var(--text-dark);
+    padding: 20px;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--glacier-light);
+    color: var(--glacier-dark);
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* CTA Section */
+.cta-section {
+    background-color: var(--glacier-dark);
+    color: white;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Section 6: FOOTER (versi lama, dipertahankan untuk kompatibilitas
+   jika ada halaman lain yang masih memakai class .footer) */
+.footer {
+    padding: 50px 0 25px;
+    background-color: var(--bs-primary, #0d6efd);
+    color: #fff;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 45px;
+    justify-items: center;
+    text-align: center;
+}
+
+.footer-col h3,
+.newsletter h3 {
+    align-items: end;
+    margin-bottom: 18px;
+    font-size: 18px;
+    border-bottom: 1px solid #ffffff;
+    padding-bottom: 10px;
+}
+
+.post {
+    margin-bottom: 22px;
+}
+
+.post a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: color .18s ease;
+}
+
+.post a:hover {
+    color: #000 !important;
+}
+
+.post span {
+    display: block;
+    color: #2e2e2e;
+    font-size: 13px;
+    margin-top: 8px;
+    transition: color .18s ease;
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .footer {
+        padding: 40px 0 25px;
+    }
+}
+
+@media (max-width: 100px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer {
+        padding: 30px 0 20px;
+        text-align: center;
+    }
+
+    .footer-col h3,
+    .newsletter h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+        border-bottom: none;
+    }
+
+    .post a {
+        font-size: 0.95rem;
+    }
+
+    .social {
+        justify-content: center;
+    }
+
+    .social a {
+        width: 34px;
+        height: 34px;
+    }
+
+    .newsletter {
+        margin-top: 25px;
+        padding-top: 15px;
+    }
+
+    .copyright {
+        margin-top: 15px;
+        padding-top: 10px;
+        font-size: 12px;
+    }
+}
+
+.footer .post:hover a,
+.footer .post:hover span {
+    color: #000 !important;
+}
+
+.support {
+    list-style: none;
+    padding: 0;
+}
+
+.support li {
+    margin-bottom: 10px;
+}
+
+.support a {
+    color: #fff;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+
+.support a:hover {
+    color: #000 !important;
+}
+
+.social {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social a {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.footer .social a:hover {
+    background-color: #000 !important;
+    border-color: #000 !important;
+    color: #fff !important;
+}
+
+.footer .footer-col h3,
+.footer .newsletter h3 {
+    transition: color .18s ease;
+}
+
+.footer .footer-col h3:hover,
+.footer .newsletter h3:hover {
+    color: #000 !important;
+}
+
+.footer a {
+    transition: color .18s ease;
+}
+
+.footer a:hover {
+    color: #000 !important;
+}
+
+.footer .btn,
+.footer a.btn {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.footer .btn:hover,
+.footer a.btn:hover {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #000 !important;
+}
+
+.footer .post,
+.footer .support li,
+.footer .social a {
+    cursor: pointer;
+}
+
+.copyright {
+    margin-top: 35px;
+    border-top: 1px solid #ffffff;
+    padding-top: 20px;
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer .copyright {
+    color: #ffffff !important;
+}
+
+.footer .copyright a {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+.footer .copyright a:hover {
+    color: #000000 !important;
+}
+
+.footer .footer-col h3,
+.footer .newsletter h3,
+.footer .social-title {
+    color: #ffffff !important;
+    cursor: default;
+}
+
+.footer .footer-col h3:hover,
+.footer .newsletter h3:hover,
+.footer .social-title:hover {
+    color: #ffffff !important;
+}
+
+.footer .footer-col h3 a,
+.footer .newsletter h3 a,
+.footer .social-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Section 7: RESPONSIVE ADJUSTMENTS FOR MOBILE */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-section {
+        padding: 100px 0 60px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 70px;
+    }
+
+    .navbar-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .navbar-brand span {
+        font-size: 1rem;
+    }
+
+    .nav-link {
+        padding: 6px 8px;
+        font-size: 0.95rem;
+    }
+
+    .navbar .form-control {
+        width: 140px;
+    }
+
+    .hero-section {
+        padding: 70px 0 40px;
+        min-height: auto;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+        line-height: 1.15;
+    }
+
+    .hero-section .lead {
+        font-size: 0.98rem;
+    }
+
+    .hero-image {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+
+    .d-flex.flex-column.flex-sm-row {
+        flex-direction: column !important;
+        align-items: stretch;
+    }
+
+    .d-flex.flex-column.flex-sm-row .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .feature-box {
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
+
+    .feature-icon {
+        font-size: 2.2rem;
+    }
+
+    .feature-box h4 {
+        font-size: 1.05rem;
+    }
+
+    .accordion-button {
+        padding: 14px;
+        font-size: 0.98rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer {
+        padding: 30px 0 20px;
+    }
+
+    .footer-brand img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .post a {
+        font-size: 0.98rem;
+    }
+
+    .social a {
+        width: 34px;
+        height: 34px;
+    }
+
+    .newsletter {
+        margin-top: 30px;
+        padding-top: 20px;
+    }
+
+    .copyright {
+        margin-top: 20px;
+        padding-top: 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-title {
+        font-size: 1.9rem;
+    }
+
+    .navbar .form-control {
+        width: 110px;
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+    }
+
+    .post a {
+        font-size: 0.95rem;
+    }
+
+    .mobile-search-input {
+        width: 110px;
+        font-size: 0.9rem;
+    }
+}
+
+/* =====================================================
+   Section 8: FOOTER V2
+   ===================================================== */
 
 .footer-v2 {
-    background-color: #ffffff;
+    background-color: #d5d3d3 !important;
     padding: 60px 0 0;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .footer-grid-v2 {
@@ -882,6 +872,9 @@
     font-weight: 700;
     font-size: 15px;
     margin-bottom: 20px;
+    border-bottom: 2px solid var(--glacier-cyan);
+    padding-bottom: 8px;
+    display: inline-block;
 }
 
 .footer-links-v2 {
@@ -894,14 +887,14 @@
 }
 
 .footer-links-v2 a {
-    color: #6b7280;
+    color: #5a5f66;
     text-decoration: none;
     font-size: 14px;
     transition: color .18s ease;
 }
 
 .footer-links-v2 a:hover {
-    color: var(--bs-primary, #0d6efd);
+    color: var(--glacier-cyan);
 }
 
 /* Ikuti Kami: ikon kecil sejajar dengan teks */
@@ -909,19 +902,31 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    color: #5a5f66;
+}
+
+.footer-social-v2 a:hover {
+    color: var(--glacier-cyan);
 }
 
 .footer-social-v2 i {
     font-size: 14px;
-    color: #6b7280;
+    color: #5a5f66;
+    transition: color .18s ease;
 }
 
-/* Garis pemisah tipis di atas copyright */
+.footer-social-v2 a:hover i {
+    color: var(--glacier-cyan);
+}
+
+/* Copyright bar: solid cyan + teks putih, jadi "jangkar"
+   warna brand di ujung halaman (variabel typo lama sudah
+   diperbaiki: --glaicer-cyan -> --glacier-cyan) */
 .copyright-v2 {
     margin-top: 45px;
     padding: 20px 0;
-    border-top: 1px solid #ffffff;
-    background-color: var(--bs-primary, #0d6efd);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: var(--glacier-cyan);
     color: #ffffff;
     font-size: 13px;
 }
