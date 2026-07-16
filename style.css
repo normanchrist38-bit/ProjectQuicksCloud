@@ -453,6 +453,8 @@
      display: grid;
      grid-template-columns: repeat(4, 1fr);
      gap: 45px;
+     justify-items: center;
+     text-align: center;
  }
 
  /* Judul tiap kolom footer & judul newsletter: diberi garis
@@ -652,18 +654,6 @@
  .footer .support li,
  .footer .social a {
      cursor: pointer;
- }
-
- /* garis pemisah agar terlihat sebagai section */
- .newsletter {
-     margin-top: 45px;
-     border-top: 1px solid #ffffff;
-     padding-top: 30px;
- }
-
- .newsletter p {
-     color: #ffffff;
-     margin-top: 10px;
  }
 
  /* Copyright: diberi garis pemisah */
@@ -870,3 +860,93 @@
          font-size: 0.9rem;
      }
  }
+/* ===================================================== */
+/* Section 8: FOOTER V2 (gaya kolom gelap seperti referensi) */
+/* ===================================================== */
+
+.footer-v2 {
+    background-color: #ffffff;
+    padding: 60px 0 0;
+    color: #1a1a1a;
+}
+
+.footer-grid-v2 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 30px;
+    text-align: left;
+}
+
+.footer-col-v2 h3 {
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-links-v2 {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-links-v2 a {
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .18s ease;
+}
+
+.footer-links-v2 a:hover {
+    color: var(--bs-primary, #0d6efd);
+}
+
+/* Ikuti Kami: ikon kecil sejajar dengan teks */
+.footer-social-v2 a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-social-v2 i {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* Garis pemisah tipis di atas copyright */
+.copyright-v2 {
+    margin-top: 45px;
+    padding: 20px 0;
+    border-top: 1px solid #ffffff;
+    background-color: var(--bs-primary, #0d6efd);
+    color: #ffffff;
+    font-size: 13px;
+}
+
+/* Tablet (≤992px): grid jadi 3 kolom */
+@media (max-width: 992px) {
+    .footer-grid-v2 {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 40px;
+    }
+}
+
+/* HP kecil (≤600px): grid jadi 2 kolom, rata tengah */
+@media (max-width: 600px) {
+    .footer-grid-v2 {
+        grid-template-columns: repeat(2, 1fr);
+        text-align: center;
+        row-gap: 35px;
+    }
+
+    .footer-social-v2 a {
+        justify-content: center;
+    }
+
+    .footer-v2 {
+        padding: 45px 0 0;
+    }
+}
